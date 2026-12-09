@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""NOISE results page from Schwab API rows: parsing, FIFO round trips, cash reconciliation, page source label.
+
+    python tools/test_noise_results_api.py
+"""
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "noise_trader"))
+import schwab_results as sr  # noqa: E402
+
+
+def tx(aid, time, sym, qty, px, net, fee=0.0, eff="OPENING", status="VALID"):
+    cur = {"instrument": {"assetType": "CURRENCY", "symbol": "CURRENCY_USD"}, "amount": 0.0, "cost": -fee, "feeType": "SEC_FEE"}
+    leg = {"instrument": {"assetType": "EQUITY", "symbol": sym}, "amount": qty, "cost": -net, "price": px, "positionEffect": eff}
+    return {"activityId": aid, "time": time, "type": "TRADE", "status": status, "accountNumber": "99990000", "netAmount": net, "transferItems": [cur, leg]}
+
+
+ROWS = [
+    # newest first, as the API returns them
+    tx(5, "2026-12-08T18:00:09+0000", "MSTR", 13.0, 63.16, -821.08, eff="CLOSING"),
+    tx(4, "2026-12-08T15:00:05+0000", "MSTR", -13.0, 63.3071, 822.97, 0.02),
+    tx(3, "2026-12-07T14:55:48+0000", "AVGO", 3.0, 306.54, -919.62, eff="CLOSING"),   # overnight short covered
+    tx(2, "2026-12-04T17:00:10+0000", "AVGO", -3.0, 318.78, 956.32, 0.02),
+    tx(1, "2026-11-18T19:00:00+0000", "QQQ", -1.0, 600.0, 600.0),                     # before --since: ignored
+    tx(6, "2026-12-08T19:00:00+0000", "COIN", -1.0, 90.0, 90.0, status="CANCELED"),    # not booked: ignored
+]
+
+
+def test_parse_and_match():
+    fills = sr.api_rows_to_fills(ROWS, date(2026, 11, 19))
+    assert [f.sym for f in fills] == ["AVGO", "AVGO", "MSTR", "MSTR"], [f.sym for f in fills]
+    assert fills[0].action == "Sell Short" and fills[1].action == "Buy to Cover"
+    assert fills[0].day == date(2026, 12, 4) and fills[0].when.hour == 12      # 17:00 UTC = 12:00 ET
+    assert abs(fills[0].fees - 0.02) < 1e-9
+    trips, still = sr.match(fills)
+    assert not still
+    assert len(trips) == 2
+    # P&L after fees must equal Schwab's net cash exactly when everything is closed
+    assert abs(sum(t.pnl for t in trips) - sum(f.cash for f in fills)) < 1e-6
+    avgo = trips[0]
+    assert avgo.side == "short" and avgo.opened == date(2026, 12, 4) and avgo.closed == date(2026, 12, 7)
+    assert abs(avgo.pnl - (956.32 - 919.62)) < 1e-6
+
+
+def test_open_lot_reported():
+    fills = sr.api_rows_to_fills(ROWS[1:4], date(2026, 11, 19))   # MSTR short still open
+    trips, still = sr.match(fills)
+    assert still == {"MSTR": [(-13, 63.3071, date(2026, 12, 8))]}, still
+
+
+def test_page_says_api_source():
+    fills = sr.api_rows_to_fills(ROWS, date(2026, 11, 19))
+    trips, still = sr.match(fills)
+    page = sr.report(trips, still, fills, "Schwab API, read 2026-12-08 16:20 ET", date(2026, 11, 19))
+    assert "Schwab API" in page and "Held overnight" in page and "the export has no times" not in page
+    assert "99990000" not in page                        # never an account number on a public page
+
+
+def main() -> int:
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("ok", name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
