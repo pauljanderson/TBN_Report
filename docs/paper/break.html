@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Break paper scorecard</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:24px;max-width:1100px}table{border-collapse:collapse;margin:8px 0 18px}
+td,th{border-bottom:1px solid #ddd;padding:5px 9px;text-align:right}th{background:#f4f4f4}.n{color:#666;font-size:13px}</style>
+</head><body><h1>Break paper test: confirm, then buy one leg (paper only, no orders)</h1>
+<p class="n">Liquid names: TSLA, AAPL, MSTR, AVGO, INTC, NVDA, AMD, META, MSFT, AMZN, GOOGL, QQQ, SPY. High/Extreme radar alarm, then a 0.5-ATR break within 30
+minutes, then the next-day ATM option on the break's side ("leg") and the call+put pair ("straddle"), bought at the real
+ask and sold at the real bid. Control = the same contracts on a random other liquid name at the same moment.
+Returns in % of the premium paid (x100 = $ per $10k). Model expectation for the leg, +100% target or 120 min: about
++10% at a 2% spread (2024+), if option prices don't jump at the break.</p>
+<p><b>3</b> days, <b>3</b> alarms armed, <b>0</b> breaks (model: ~18%).
+Median IV change from the arm to the entry on the alarm leg: <b>—</b>
+(a big positive number = the market reprices at the break, which is what would kill the edge).</p>
+<h2>All trades</h2><p>No trades yet.</p>
+<h2>Entry spread &le; 3.5% only</h2><p>No trades yet.</p>
+<h2>Every trade</h2><p>None yet.</p>
+<p class="n">Written 2026-12-08 16:00 ET by tools/bigmoves/break_paper.py --scorecard.</p>
+</body></html>

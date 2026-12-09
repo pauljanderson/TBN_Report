@@ -1,0 +1,148 @@
+<title>RV1 Paper Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;800&display=swap">
+<style>
+/* Layout: one reading column of a tape-reader's notebook; verdict first, evidence after, charts inline. */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --fg:#1c2321; --muted:#5d6864; --line:#d9dedb;
+  --accent:#0f6b5c; --rule:#0f6b5c; --cost:#b4452f; --placebo:#9aa5a1; --neg:#b4452f; --pos:#2c7a3f; --warn:#a86b12;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111615; --panel:#181f1d; --fg:#e3e9e6; --muted:#9aa7a2; --line:#2c3633;
+  --accent:#4fc2a9; --rule:#4fc2a9; --cost:#e07a62; --placebo:#6d7a76; --neg:#e07a62; --pos:#6cc283; --warn:#e0a94a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111615; --panel:#181f1d; --fg:#e3e9e6; --muted:#9aa7a2; --line:#2c3633;
+  --accent:#4fc2a9; --rule:#4fc2a9; --cost:#e07a62; --placebo:#6d7a76; --neg:#e07a62; --pos:#6cc283; --warn:#e0a94a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-weight:800}
+h3{font-size:1rem;font-weight:600;font-family:var(--f-body)}
+p{margin:0;max-width:68ch}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:500 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.verdict{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--neg);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.verdict ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.rulebox{font:13px/1.7 var(--f-mono);background:var(--panel);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;white-space:pre}
+.chart{background:var(--panel);border:1px solid var(--line);padding:12px;overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto;min-width:520px}
+.chart svg text{fill:var(--muted);font:11px var(--f-mono)}
+.chart svg .lab{fill:var(--fg)}
+.cap{font-size:.85rem;color:var(--muted);max-width:75ch}
+.tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font:12.5px var(--f-mono);font-variant-numeric:tabular-nums}
+th,td{padding:5px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:500;background:var(--bg)}
+td:first-child,th:first-child,td.l{text-align:left}
+.neg{color:var(--neg)} .pos{color:var(--pos)} .mut{color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:12px var(--f-mono);color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.big{font:600 1.7rem var(--f-display);color:var(--fg)}
+.trap{border-left:4px solid var(--warn)}
+code{font-family:var(--f-mono);font-size:.9em}
+ol,ul{max-width:70ch}
+</style>
+
+<main>
+<style>.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.arm{display:flex;flex-direction:column;gap:8px} .pill{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.safe{border-left:4px solid var(--pos)}</style>
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div class="eyebrow">TBN paper log · updated <span id="upd"></span> · no orders are sent</div>
+  <h1>RV1 Paper Log</h1>
+  <p>A daily paper record of the RV1 09:45 gap-reversal system. Every trading day after the close, it rebuilds the day from Alpaca market data with the backtest's own code and logs the trades it would have made. Results are in % per trade and in dollars on a $<span id="sz"></span> position, after a <span id="cst"></span>% spread cost.</p>
+  <div class="rulebox">signal   09:30 1m volume >= 4.9x its 14-day 09:30 average, in the day's RV1 top 20,
+         and the 09:30 candle goes against the overnight gap (>= 0.1 ATR)
+entry    09:45 open, if the candle stop held and 09:44 closed beyond the 09:30 close
+stop     other side of the 09:30 candle      exit 15:59 close      at most <span id="mpd"></span> trades a day (highest RV1 first)
+arm A    shorts only, and the stock moved more than <span id="mv"></span> ATR our way from 09:30 to 09:44   <- the one to judge
+arm B    every candidate trade, long or short                                              <- comparison</div>
+</header>
+
+<section>
+  <h2>Running totals</h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="chart" id="c_eq"></div>
+  <p class="cap">Cumulative net dollars at $<span id="sz2"></span> a trade. Days marked "backfill" were logged after the fact for days after the backtest data ended (2026-11-13), so they are still out-of-sample.</p>
+</section>
+
+<section>
+  <h2>How to judge it</h2>
+  <div class="tblwrap tbl" id="t_bt"></div>
+  <p class="cap">Average gain per trade before costs in the backtest, by period, against the paper log so far. Arm A traded about <span id="tpy"></span> times a year in 2024-26, so 3 months is roughly 30-35 trades. That is enough to notice a disaster, not enough to prove an edge. A fair bar to go live: after about 100 arm-A trades, a net average above +0.15% a trade, with your own fills checked against these prices.</p>
+</section>
+
+<section>
+  <h2>Trades</h2>
+  <div class="tblwrap tbl" id="t_tr"></div>
+</section>
+
+<section>
+  <h2>Days</h2>
+  <div class="tblwrap tbl" id="t_days"></div>
+  <p class="cap">Each day's full page (the RV1 top 20 and minute charts of every signal) is saved locally at <code>C:\Users\songg\code\TBN\drive\paul_experiments\rv1_paper\days\YYYYMMDD\today.html</code>. Ledger: <code>...\rv1_paper\ledger.csv</code>.</p>
+</section>
+
+<section class="card safe">
+  <h3>Paper only, isolated from live trading</h3>
+  <p class="cap">The logger (<code>tools/rv1/paper.py</code>) only reads market data from Alpaca and writes to <code>drive\paul_experiments\rv1_paper\</code>. It never imports the Schwab or broker modules (a test in <code>tools/test_rv1.py</code> fails if it ever does). It is not part of DailyRun, the system registry or the production lock, and it does not touch the open book or the NOISE trader. It runs after 16:45 ET, after the NOISE trader and the basket paper log have finished.</p>
+</section>
+</main>
+<script>
+const D = {"trades": [{"date": "2026-11-16", "arm": "A", "sym": "CGON", "side": "short", "rv1": 22.56, "gap_atr": -3.52, "move15_atr": 1.91, "entry_time": "09:45", "entry": 82.6042, "stop": 93.95, "exit_time": "15:59", "exit": 84.69, "gain_pct": -2.525, "cost_pct": 0.12, "net_pct": -2.645, "net_usd": -264.51, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:46"}, {"date": "2026-11-16", "arm": "A", "sym": "HELP", "side": "short", "rv1": 7.72, "gap_atr": -0.16, "move15_atr": 1.32, "entry_time": "09:45", "entry": 7.99, "stop": 9.57, "exit_time": "15:59", "exit": 7.67, "gain_pct": 4.005, "cost_pct": 0.12, "net_pct": 3.885, "net_usd": 388.5, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:46"}, {"date": "2026-11-16", "arm": "B", "sym": "CGON", "side": "short", "rv1": 22.56, "gap_atr": -3.52, "move15_atr": 1.91, "entry_time": "09:45", "entry": 82.6042, "stop": 93.95, "exit_time": "15:59", "exit": 84.69, "gain_pct": -2.525, "cost_pct": 0.12, "net_pct": -2.645, "net_usd": -264.51, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:46"}, {"date": "2026-11-16", "arm": "B", "sym": "CHYM", "side": "short", "rv1": 6.77, "gap_atr": -0.66, "move15_atr": 0.12, "entry_time": "09:45", "entry": 34.33, "stop": 34.63, "exit_time": "15:59", "exit": 34.275, "gain_pct": 0.16, "cost_pct": 0.12, "net_pct": 0.04, "net_usd": 4.02, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:46"}, {"date": "2026-11-16", "arm": "B", "sym": "HELP", "side": "short", "rv1": 7.72, "gap_atr": -0.16, "move15_atr": 1.32, "entry_time": "09:45", "entry": 7.99, "stop": 9.57, "exit_time": "15:59", "exit": 7.67, "gain_pct": 4.005, "cost_pct": 0.12, "net_pct": 3.885, "net_usd": 388.5, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:46"}, {"date": "2026-11-16", "arm": "B", "sym": "OLMA", "side": "long", "rv1": 5.06, "gap_atr": -0.13, "move15_atr": 0.25, "entry_time": "09:45", "entry": 7.605, "stop": 7.2901, "exit_time": "11:27", "exit": 7.2901, "gain_pct": -4.141, "cost_pct": 0.12, "net_pct": -4.261, "net_usd": -426.07, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-23 17:46"}, {"date": "2026-11-17", "arm": "B", "sym": "FSLY", "side": "short", "rv1": 5.5, "gap_atr": -0.18, "move15_atr": 0.18, "entry_time": "09:45", "entry": 15.82, "stop": 16.2, "exit_time": "15:59", "exit": 15.9, "gain_pct": -0.506, "cost_pct": 0.12, "net_pct": -0.626, "net_usd": -62.57, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:48"}, {"date": "2026-11-17", "arm": "B", "sym": "PG", "side": "long", "rv1": 17.99, "gap_atr": -0.49, "move15_atr": 0.22, "entry_time": "09:45", "entry": 172.13, "stop": 171.24, "exit_time": "15:59", "exit": 171.75, "gain_pct": -0.221, "cost_pct": 0.12, "net_pct": -0.341, "net_usd": -34.08, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:48"}, {"date": "2026-11-18", "arm": "B", "sym": "MDLN", "side": "long", "rv1": 27.45, "gap_atr": -0.37, "move15_atr": 0.86, "entry_time": "09:45", "entry": 38.66, "stop": 36.75, "exit_time": "15:59", "exit": 39.16, "gain_pct": 1.293, "cost_pct": 0.12, "net_pct": 1.173, "net_usd": 117.33, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:49"}, {"date": "2026-11-18", "arm": "B", "sym": "PG", "side": "long", "rv1": 7.81, "gap_atr": -0.47, "move15_atr": 0.43, "entry_time": "09:45", "entry": 171.63, "stop": 169.415, "exit_time": "15:59", "exit": 170.3, "gain_pct": -0.775, "cost_pct": 0.12, "net_pct": -0.895, "net_usd": -89.49, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-23 17:49"}, {"date": "2026-11-19", "arm": "B", "sym": "BABA", "side": "long", "rv1": 5.53, "gap_atr": -0.24, "move15_atr": 0.82, "entry_time": "09:45", "entry": 86.71, "stop": 83.25, "exit_time": "15:59", "exit": 83.3, "gain_pct": -3.933, "cost_pct": 0.12, "net_pct": -4.053, "net_usd": -405.26, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-27 16:22"}, {"date": "2026-11-20", "arm": "B", "sym": "CDP", "side": "short", "rv1": 9.97, "gap_atr": -0.59, "move15_atr": 0.39, "entry_time": "09:45", "entry": 32.55, "stop": 32.83, "exit_time": "15:59", "exit": 31.87, "gain_pct": 2.089, "cost_pct": 0.12, "net_pct": 1.969, "net_usd": 196.91, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-27 16:24"}, {"date": "2026-11-20", "arm": "B", "sym": "PRM", "side": "long", "rv1": 7.59, "gap_atr": -0.33, "move15_atr": 0.16, "entry_time": "09:45", "entry": 29.05, "stop": 28.56, "exit_time": "10:24", "exit": 28.52, "gain_pct": -1.824, "cost_pct": 0.12, "net_pct": -1.944, "net_usd": -194.44, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:24"}, {"date": "2026-11-23", "arm": "B", "sym": "BVN", "side": "short", "rv1": 6.16, "gap_atr": -0.78, "move15_atr": 0.45, "entry_time": "09:45", "entry": 20.14, "stop": 21.0, "exit_time": "15:59", "exit": 20.68, "gain_pct": -2.681, "cost_pct": 0.12, "net_pct": -2.801, "net_usd": -280.12, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-27 16:27"}, {"date": "2026-11-23", "arm": "B", "sym": "FUTU", "side": "short", "rv1": 5.54, "gap_atr": -1.47, "move15_atr": 0.48, "entry_time": "09:45", "entry": 88.505, "stop": 91.88, "exit_time": "15:59", "exit": 88.63, "gain_pct": -0.141, "cost_pct": 0.12, "net_pct": -0.261, "net_usd": -26.12, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-27 16:27"}, {"date": "2026-11-23", "arm": "B", "sym": "WSC", "side": "short", "rv1": 5.82, "gap_atr": -0.92, "move15_atr": 0.24, "entry_time": "09:45", "entry": 16.955, "stop": 17.69, "exit_time": "15:21", "exit": 17.69, "gain_pct": -4.335, "cost_pct": 0.12, "net_pct": -4.455, "net_usd": -445.5, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:27"}, {"date": "2026-11-24", "arm": "B", "sym": "GGAL", "side": "long", "rv1": 7.5, "gap_atr": -0.41, "move15_atr": 0.29, "entry_time": "09:45", "entry": 26.44, "stop": 25.912, "exit_time": "14:25", "exit": 25.912, "gain_pct": -1.997, "cost_pct": 0.12, "net_pct": -2.117, "net_usd": -211.7, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:30"}, {"date": "2026-11-24", "arm": "B", "sym": "INSM", "side": "short", "rv1": 40.07, "gap_atr": -2.93, "move15_atr": 0.02, "entry_time": "09:45", "entry": 170.35, "stop": 170.55, "exit_time": "10:01", "exit": 170.55, "gain_pct": -0.117, "cost_pct": 0.12, "net_pct": -0.237, "net_usd": -23.74, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:30"}, {"date": "2026-11-25", "arm": "B", "sym": "BEP", "side": "long", "rv1": 5.4, "gap_atr": -0.56, "move15_atr": 0.4, "entry_time": "09:45", "entry": 30.07, "stop": 29.73, "exit_time": "15:59", "exit": 30.44, "gain_pct": 1.23, "cost_pct": 0.12, "net_pct": 1.11, "net_usd": 111.05, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-27 16:33"}, {"date": "2026-11-25", "arm": "B", "sym": "CTRI", "side": "short", "rv1": 5.88, "gap_atr": -0.51, "move15_atr": 0.46, "entry_time": "09:45", "entry": 20.94, "stop": 21.885, "exit_time": "13:16", "exit": 21.885, "gain_pct": -4.513, "cost_pct": 0.12, "net_pct": -4.633, "net_usd": -463.29, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:33"}, {"date": "2026-11-25", "arm": "B", "sym": "WMS", "side": "long", "rv1": 8.13, "gap_atr": -0.17, "move15_atr": 0.18, "entry_time": "09:45", "entry": 115.52, "stop": 113.31, "exit_time": "15:59", "exit": 120.91, "gain_pct": 4.666, "cost_pct": 0.12, "net_pct": 4.546, "net_usd": 454.59, "status": "held to the close", "mode": "backfill", "logged_at": "2026-11-27 16:33"}, {"date": "2026-11-27", "arm": "A", "sym": "XP", "side": "short", "rv1": 7.2, "gap_atr": -3.91, "move15_atr": 0.78, "entry_time": "09:45", "entry": 16.7, "stop": 17.33, "exit_time": "10:27", "exit": 17.33, "gain_pct": -3.772, "cost_pct": 0.12, "net_pct": -3.892, "net_usd": -389.25, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:37"}, {"date": "2026-11-27", "arm": "B", "sym": "XP", "side": "short", "rv1": 7.2, "gap_atr": -3.91, "move15_atr": 0.78, "entry_time": "09:45", "entry": 16.7, "stop": 17.33, "exit_time": "10:27", "exit": 17.33, "gain_pct": -3.772, "cost_pct": 0.12, "net_pct": -3.892, "net_usd": -389.25, "status": "stopped", "mode": "backfill", "logged_at": "2026-11-27 16:37"}], "days": [{"date": "2026-11-16", "eligible": 1408, "signals": 6, "entered": 4, "arm_a": 2, "arm_b": 4, "mode": "backfill"}, {"date": "2026-11-17", "eligible": 1407, "signals": 4, "entered": 2, "arm_a": 0, "arm_b": 2, "mode": "backfill"}, {"date": "2026-11-18", "eligible": 1403, "signals": 4, "entered": 2, "arm_a": 0, "arm_b": 2, "mode": "backfill"}, {"date": "2026-11-19", "eligible": 1406, "signals": 3, "entered": 1, "arm_a": 0, "arm_b": 1, "mode": "backfill"}, {"date": "2026-11-20", "eligible": 1392, "signals": 8, "entered": 2, "arm_a": 0, "arm_b": 2, "mode": "backfill"}, {"date": "2026-11-23", "eligible": 1383, "signals": 4, "entered": 3, "arm_a": 0, "arm_b": 3, "mode": "backfill"}, {"date": "2026-11-24", "eligible": 1387, "signals": 2, "entered": 2, "arm_a": 0, "arm_b": 2, "mode": "backfill"}, {"date": "2026-11-25", "eligible": 1351, "signals": 5, "entered": 3, "arm_a": 0, "arm_b": 3, "mode": "backfill"}, {"date": "2026-11-27", "eligible": 1315, "signals": 2, "entered": 1, "arm_a": 1, "arm_b": 1, "mode": "backfill"}], "backtest": {"A": {"2016-20": 0.39, "2021-23": 2.51, "2024-26": 0.36, "trades_per_year_2024_26": 134}, "B": {"2016-20": 0.19, "2021-23": 0.83, "2024-26": 0.04, "trades_per_year_2024_26": 412}}, "size": 10000, "cost": 0.12, "move15": 0.67, "max_per_day": 5, "updated": "2026-11-27 16:37 ET"};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+function el(t,a,p,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e;}
+const pc = v => v==null ? "–" : (v>=0?"+":"") + v.toFixed(2) + "%";
+const usd = v => (v>=0?"+$":"−$") + Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
+const cls = v => v==null ? "mut" : v>0 ? "pos" : v<0 ? "neg" : "mut";
+const set = (id,t) => document.getElementById(id).textContent = t;
+set("upd", D.updated); set("sz", D.size.toLocaleString()); set("sz2", D.size.toLocaleString()); set("cst", D.cost.toFixed(2));
+set("mpd", D.max_per_day); set("mv", D.move15.toFixed(2)); set("tpy", D.backtest.A.trades_per_year_2024_26);
+const T = D.trades, arms = ["A","B"];
+const st = a => { const x = T.filter(t=>t.arm==a); const n=x.length;
+  return {n, win: n? x.filter(t=>t.net_pct>0).length/n : null, avg: n? x.reduce((s,t)=>s+t.gain_pct,0)/n : null,
+          net: n? x.reduce((s,t)=>s+t.net_pct,0)/n : null, usd: x.reduce((s,t)=>s+t.net_usd,0)}; };
+const S = {A: st("A"), B: st("B")};
+document.getElementById("kpis").innerHTML = arms.map(a=>{ const s=S[a];
+  return `<div class="card arm"><span class="pill">arm ${a}${a=="A"?" · shorts + 15-min move":" · whole candidate"}</span>
+   <div class="big ${cls(s.usd)}">${usd(s.usd)}</div>
+   <div class="cap">${s.n} trade${s.n==1?"":"s"} · win rate ${s.win==null?"–":(100*s.win).toFixed(0)+"%"} · avg ${pc(s.avg)} before costs, ${pc(s.net)} after</div></div>`; }).join("") +
+  `<div class="card arm"><span class="pill">days logged</span><div class="big">${D.days.length}</div><div class="cap">${D.days.reduce((s,d)=>s+d.signals,0)} signals, ${D.days.reduce((s,d)=>s+d.entered,0)} entered at 09:45</div></div>`;
+
+(function(){ const W=880,H=240, s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"cumulative paper P&L"},document.getElementById("c_eq"));
+  const dates = D.days.map(d=>d.date);
+  if (!dates.length){ el("text",{x:W/2,y:H/2,"text-anchor":"middle",class:"lab"},s,"no days logged yet"); return; }
+  const cum = a => { let c=0; return dates.map(d=>{ c += T.filter(t=>t.arm==a&&t.date==d).reduce((s,t)=>s+t.net_usd,0); return c; }); };
+  const A=cum("A"), B=cum("B"), all=[0,...A,...B], lo=Math.min(...all), hi=Math.max(...all), pad=Math.max(100,(hi-lo)*.1);
+  const L=70, x=i=>L+(dates.length==1?0.5:i/(dates.length-1))*(W-L-30), y=v=>20+(hi+pad-v)/(hi-lo+2*pad)*(H-60);
+  const step = Math.max(100, Math.ceil((hi-lo+2*pad)/5/100)*100);
+  for(let t=Math.ceil((lo-pad)/step)*step;t<=hi+pad;t+=step){ el("line",{x1:L,x2:W-30,y1:y(t),y2:y(t),stroke:css("--line"),"stroke-width":t==0?1.4:.6},s); el("text",{x:L-6,y:y(t)+4,"text-anchor":"end"},s,usd(t)); }
+  const lab = Math.max(1, Math.ceil(dates.length/8));
+  dates.forEach((d,i)=>{ if(i%lab==0||i==dates.length-1) el("text",{x:x(i),y:H-22,"text-anchor":"middle"},s,d.slice(5)); });
+  [[B,"--placebo","arm B"],[A,"--rule","arm A"]].forEach(([v,c,n],k)=>{ const pts=v.map((q,i)=>[x(i),y(q)]);
+    el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:css(c),"stroke-width":2.4},s);
+    pts.forEach(p=>el("circle",{cx:p[0],cy:p[1],r:3,fill:css(c)},s));
+    el("rect",{x:L+k*90,y:H-12,width:10,height:10,fill:css(c)},s); el("text",{x:L+15+k*90,y:H-3,class:"lab"},s,n); });
+})();
+
+const bt = D.backtest;
+document.getElementById("t_bt").innerHTML = "<table><tr><th>arm</th><th>backtest 2016-20</th><th>2021-23</th><th>2024-26</th><th>paper so far</th><th>paper trades</th></tr>" +
+  arms.map(a=>`<tr><td>${a}</td><td>${pc(bt[a]["2016-20"])}</td><td>${pc(bt[a]["2021-23"])}</td><td>${pc(bt[a]["2024-26"])}</td><td class="${cls(S[a].avg)}">${pc(S[a].avg)}</td><td>${S[a].n}</td></tr>`).join("") + "</table>";
+
+document.getElementById("t_tr").innerHTML = T.length ? "<table><tr><th>date</th><th>arm</th><th>stock</th><th>side</th><th>RV1</th><th>entry</th><th>stop</th><th>exit</th><th>gain</th><th>net</th><th>net $</th><th>how it ended</th><th>logged</th></tr>" +
+  [...T].sort((a,b)=>b.date.localeCompare(a.date)||a.arm.localeCompare(b.arm)).map(t=>`<tr><td>${t.date}</td><td>${t.arm}</td><td>${t.sym}</td><td>${t.side}</td><td>${t.rv1.toFixed(1)}×</td><td>${t.entry_time} ${t.entry}</td><td>${t.stop}</td><td>${t.exit_time} ${t.exit}</td><td class="${cls(t.gain_pct)}">${pc(t.gain_pct)}</td><td class="${cls(t.net_pct)}">${pc(t.net_pct)}</td><td class="${cls(t.net_usd)}">${usd(t.net_usd)}</td><td>${t.status}</td><td class="mut">${t.mode}</td></tr>`).join("") + "</table>"
+  : "<table><tr><td class='mut'>No paper trades yet.</td></tr></table>";
+
+document.getElementById("t_days").innerHTML = "<table><tr><th>date</th><th>eligible stocks</th><th>signals</th><th>entered at 09:45</th><th>arm A trades</th><th>arm B trades</th><th>arm A net $</th><th>logged</th></tr>" +
+  [...D.days].reverse().map(d=>{ const u=T.filter(t=>t.arm=="A"&&t.date==d.date).reduce((s,t)=>s+t.net_usd,0);
+    return `<tr><td>${d.date}</td><td>${d.eligible.toLocaleString()}</td><td>${d.signals}</td><td>${d.entered}</td><td>${d.arm_a}</td><td>${d.arm_b}</td><td class="${cls(u)}">${usd(u)}</td><td class="mut">${d.mode}</td></tr>`; }).join("") + "</table>";
+</script>
