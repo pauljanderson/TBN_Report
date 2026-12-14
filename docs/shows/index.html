@@ -146,7 +146,18 @@ body {
 .show h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
 .show h3 a:hover { border-bottom-color: currentColor; }
 .show .meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
-.show .matched { margin-top: 0.35rem; font-size: 0.8rem; opacity: 0.85; }
+.rank-key { color: var(--muted); margin: 0 0 1rem; font-size: 0.92rem; }
+.artist-likes {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 0.65rem; align-items: center;
+  margin-top: 0.65rem; font-size: 0.94rem; font-weight: 600;
+}
+.artist-likes strong { color: var(--head); white-space: nowrap; font-weight: 600; }
+.rank {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2.65rem; height: 2.65rem; border-radius: 50%;
+  background: var(--head); color: white; font-size: 1.2rem;
+  box-shadow: 0 0 0 3px var(--head-soft);
+}
 .badge {
   align-self: start;
   font-size: 0.75rem;
@@ -789,6 +800,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
 
 
   <h2 class="list-head" id="all-shows">All shows</h2>
+  <p class="rank-key">Circled numbers rank the 10 artists on this calendar with the most liked songs. Ties go alphabetically.</p>
   <section class="list">
     
 <article class="show headliner" id="show-1797210000-an-evening-with-lord-huron">
@@ -801,7 +813,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43353308-lord-huron-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">An Evening with Lord Huron</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 10">#10</span><span>Lord Huron</span><strong>9 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -816,7 +828,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43470986-linneas-garden-at-sally-obriens?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Carissa Johnson @ Sally O&#x27;Brien&#x27;s</a></h3>
     <p class="meta">Sally O&#x27;Brien&#x27;s</p>
     <p class="meta">Somerville, MA</p>
-    
+    <div class="artist-likes"><span>Carissa Johnson</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -831,7 +843,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43251735-american-football-at-palladium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">American Football @ Palladium</a></h3>
     <p class="meta">Palladium</p>
     <p class="meta">Worcester, MA</p>
-    
+    <div class="artist-likes"><span>American Football</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -846,7 +858,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43518155-fantastic-cat-at-iron-horse-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Fantastic Cat @ Iron Horse Music Hall</a></h3>
     <p class="meta">Iron Horse Music Hall</p>
     <p class="meta">Northampton, MA</p>
-    
+    <div class="artist-likes"><span>Fantastic Cat</span><strong>7 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -861,7 +873,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43529556-fantastic-cat-at-iron-horse-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Fantastic Cat @ Iron Horse Music Hall</a></h3>
     <p class="meta">Iron Horse Music Hall</p>
     <p class="meta">Northampton, MA</p>
-    
+    <div class="artist-likes"><span>Fantastic Cat</span><strong>7 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -876,7 +888,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43529558-deer-tick-at-city-winery-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Deer Tick @ City Winery - Boston</a></h3>
     <p class="meta">City Winery - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Deer Tick</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -891,7 +903,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43342581-tauk-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">TAUK @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>TAUK</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -906,7 +918,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43529589-deer-tick-at-city-winery-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Deer Tick @ City Winery - Boston</a></h3>
     <p class="meta">City Winery - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Deer Tick</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -921,7 +933,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43354742-kiwi-jr-at-deep-cuts?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Kiwi Jr. @ Deep Cuts</a></h3>
     <p class="meta">Deep Cuts</p>
     <p class="meta">Medford, MA</p>
-    
+    <div class="artist-likes"><span>Kiwi jr.</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -936,7 +948,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43453439-jess-williamson-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Jess Williamson @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Jess Williamson</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -951,7 +963,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43529796-rage-against-the-machine-at-cabot?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Rage Against The Machine @ The Cabot</a></h3>
     <p class="meta">The Cabot</p>
     <p class="meta">Beverly, MA</p>
-    
+    <div class="artist-likes"><span>Rage Against The Machine</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -966,7 +978,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43381342-stella-lefty-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Macy Todd @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Macy Todd</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -981,7 +993,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43529957-smithereens-at-city-winery-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Smithereens @ City Winery - Boston</a></h3>
     <p class="meta">City Winery - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>The Smithereens</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -996,7 +1008,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43452012-thursday-at-fete-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Titus Andronicus @ Fête Music Hall</a></h3>
     <p class="meta">Fête Music Hall</p>
     <p class="meta">Providence, RI</p>
-    
+    <div class="artist-likes"><span>Titus Andronicus</span><strong>5 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1011,7 +1023,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/festivals/3703316-something-in-the-way/id/43431886-something-in-the-way-2027?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Wednesday @ Roadrunner</a></h3>
     <p class="meta">Roadrunner</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Wednesday</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1026,7 +1038,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43420665-lemonheads-at-greenwich-odeum?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Lemonheads @ Greenwich Odeum</a></h3>
     <p class="meta">Greenwich Odeum</p>
     <p class="meta">East Greenwich, RI</p>
-    
+    <div class="artist-likes"><span>The Lemonheads</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1041,7 +1053,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43507478-ani-difranco-at-groton-hill-music-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ani DiFranco @ Groton Hill Music Center</a></h3>
     <p class="meta">Groton Hill Music Center</p>
     <p class="meta">Groton, MA</p>
-    
+    <div class="artist-likes"><span>Ani DiFranco</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1056,7 +1068,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43515545-brown-horse-at-rockwell?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Brown Horse @ The Rockwell</a></h3>
     <p class="meta">The Rockwell</p>
     <p class="meta">Somerville, MA</p>
-    
+    <div class="artist-likes"><span>Brown Horse</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1071,7 +1083,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43507482-ani-difranco-at-groton-hill-music-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ani DiFranco @ Groton Hill Music Center</a></h3>
     <p class="meta">Groton Hill Music Center</p>
     <p class="meta">Groton, MA</p>
-    
+    <div class="artist-likes"><span>Ani DiFranco</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1086,7 +1098,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43417088-lemonheads-at-brighton-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Lemonheads @ Brighton Music Hall</a></h3>
     <p class="meta">Brighton Music Hall</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>The Lemonheads</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1101,7 +1113,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43498973-cloud-nothings-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Cloud Nothings @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Cloud Nothings</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1116,7 +1128,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43549940-goldfinger-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Goldfinger @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Goldfinger</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1131,7 +1143,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43511959-lucinda-williams-at-academy-of-music-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Lucinda Williams @ Academy of Music Theatre</a></h3>
     <p class="meta">Academy of Music Theatre</p>
     <p class="meta">Northampton, MA</p>
-    
+    <div class="artist-likes"><span>Lucinda Williams</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1146,7 +1158,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43511959-lucinda-williams-at-academy-of-music-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Lucinda Williams @ The Academy of Music Theatre</a></h3>
     <p class="meta">The Academy of Music Theatre</p>
     <p class="meta">Northampton, MA</p>
-    
+    <div class="artist-likes"><span>Lucinda Williams</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1161,7 +1173,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43547624-snail-mail-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Snail Mail @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Snail Mail</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1176,7 +1188,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43311423-dan-reeder-at-center-for-arts-at-the-armory?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dan Reeder @ Center for Arts at the Armory</a></h3>
     <p class="meta">Center for Arts at the Armory</p>
     <p class="meta">Somerville, MA</p>
-    
+    <div class="artist-likes"><span>Dan Reeder</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1191,7 +1203,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43516835-guster-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Guster @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Guster</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1206,7 +1218,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43244294-gracie-abrams-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Gracie Abrams @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Gracie Abrams</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1221,7 +1233,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43243511-gracie-abrams-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Gracie Abrams @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Gracie Abrams</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1236,7 +1248,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43447165-greta-van-fleet-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Greta Van Fleet @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Greta Van Fleet</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1251,7 +1263,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43438544-dropkick-murphys-at-massmutual-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ MassMutual Center</a></h3>
     <p class="meta">MassMutual Center</p>
     <p class="meta">Springfield, MA</p>
-    
+    <div class="artist-likes"><span>Dropkick Murphys</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1266,7 +1278,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43460917-dropkick-murphys-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Dropkick Murphys</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1281,7 +1293,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43389168-dinosaur-jr-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dinosaur Jr. @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 9">#9</span><span>Dinosaur Jr.</span><strong>10 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1296,7 +1308,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43460919-dropkick-murphys-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Dropkick Murphys</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1311,7 +1323,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43460920-dropkick-murphys-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Brian Fallon @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 5">#5</span><span>Brian Fallon</span><strong>14 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1326,7 +1338,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43559225-hurray-for-the-riff-raff-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Hurray for the Riff Raff @ Paradise Rock Club</a></h3>
     <p class="meta">Paradise Rock Club</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Hurray For The Riff Raff</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1341,7 +1353,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43517716-sophs-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Sophs @ Royale Boston</a></h3>
     <p class="meta">Royale Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>The Sophs</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1356,7 +1368,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43460924-dropkick-murphys-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Dropkick Murphys</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1371,7 +1383,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43513730-gang-of-youths-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Gang of Youths @ Royale Boston</a></h3>
     <p class="meta">Royale Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Gang of Youths</span><strong>7 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1386,7 +1398,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43220932-blondshell-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Blondshell @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Blondshell</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1401,7 +1413,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43522390-superchunk-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Superchunk @ The Drake</a></h3>
     <p class="meta">The Drake</p>
     <p class="meta">Amherst, MA</p>
-    
+    <div class="artist-likes"><span>Superchunk</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1416,7 +1428,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43522390-superchunk-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Superchunk @ The Drake</a></h3>
     <p class="meta">The Drake</p>
     <p class="meta">Amherst, MA</p>
-    
+    <div class="artist-likes"><span>Superchunk</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1431,7 +1443,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43522390-superchunk-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Tanner York @ The Drake</a></h3>
     <p class="meta">The Drake</p>
     <p class="meta">Amherst, MA</p>
-    
+    <div class="artist-likes"><span>Tanner York</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1446,7 +1458,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43039976-collective-soul-at-ballys-event-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Collective Soul @ Bally&#x27;s Event Center</a></h3>
     <p class="meta">Bally&#x27;s Event Center</p>
     <p class="meta">Lincoln, RI</p>
-    
+    <div class="artist-likes"><span>Collective Soul</span><strong>5 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1461,7 +1473,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43476379-lambrini-girls-at-roadrunner?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">SPRINTS @ Roadrunner</a></h3>
     <p class="meta">Roadrunner</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 7">#7</span><span>SPRINTS</span><strong>11 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1476,7 +1488,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43474223-calvin-harris-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Calvin Harris @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Calvin Harris</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1491,7 +1503,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43558120-teenage-fanclub-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Teenage Fanclub @ The Drake</a></h3>
     <p class="meta">The Drake</p>
     <p class="meta">Amherst, MA</p>
-    
+    <div class="artist-likes"><span>Teenage Fanclub</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1506,7 +1518,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43462908-calvin-harris-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Calvin Harris @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Calvin Harris</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1521,7 +1533,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43558120-teenage-fanclub-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Teenage Fanclub @ The Drake</a></h3>
     <p class="meta">The Drake</p>
     <p class="meta">Amherst, MA</p>
-    
+    <div class="artist-likes"><span>Teenage Fanclub</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1536,7 +1548,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43508794-royal-blood-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">BODEGA @ Royale Boston</a></h3>
     <p class="meta">Royale Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>BODEGA</span><strong>7 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1551,7 +1563,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43522469-teenage-fanclub-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Teenage Fanclub @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Teenage Fanclub</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1566,7 +1578,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43570619-ocean-blue-at-providence-performing-arts-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Ocean Blue @ Providence Performing Arts Center</a></h3>
     <p class="meta">Providence Performing Arts Center</p>
     <p class="meta">Providence, RI</p>
-    
+    <div class="artist-likes"><span>The Ocean Blue</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1581,7 +1593,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43477705-calvin-harris-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Calvin Harris @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Calvin Harris</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1596,7 +1608,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43510601-todd-rundgren-at-wilbur-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Todd Rundgren @ Wilbur Theatre</a></h3>
     <p class="meta">Wilbur Theatre</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Todd Rundgren</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1611,7 +1623,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43428984-interrupters-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Rat Boy @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>RAT BOY</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1626,7 +1638,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43428984-interrupters-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Interrupters @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>The Interrupters</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1641,7 +1653,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43421089-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Death Cab for Cutie @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Death Cab for Cutie</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1656,7 +1668,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43421089-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">SwapMeet @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Swapmeet</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1671,7 +1683,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43421090-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Death Cab for Cutie @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Death Cab for Cutie</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1686,7 +1698,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43421090-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">SwapMeet @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Swapmeet</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1701,7 +1713,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">blackwater holylight @ Paradise Rock Club</a></h3>
     <p class="meta">Paradise Rock Club</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Blackwater Holylight</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1716,7 +1728,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elder @ Paradise Rock Club</a></h3>
     <p class="meta">Paradise Rock Club</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Elder</span><strong>7 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1731,7 +1743,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">blackwater holylight @ Paradise Rock Club</a></h3>
     <p class="meta">Paradise Rock Club</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Blackwater Holylight</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1746,7 +1758,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elder @ Paradise Rock Club</a></h3>
     <p class="meta">Paradise Rock Club</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Elder</span><strong>7 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1761,7 +1773,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43523290-ash-at-brighton-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ash @ Brighton Music Hall</a></h3>
     <p class="meta">Brighton Music Hall</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Ash</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1776,7 +1788,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43523290-ash-at-brighton-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ash @ Brighton Music Hall</a></h3>
     <p class="meta">Brighton Music Hall</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Ash</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1791,7 +1803,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43489436-diiv-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">DIIV @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 3">#3</span><span>DIIV</span><strong>18 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1806,7 +1818,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43519353-ty-segall-at-fete-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ty Segall @ Fête Music Hall</a></h3>
     <p class="meta">Fête Music Hall</p>
     <p class="meta">Providence, RI</p>
-    
+    <div class="artist-likes"><span>Ty Segall</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1821,7 +1833,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43514844-sam-fender-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Sam Fender @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Sam Fender</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1836,7 +1848,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43534642-sam-fender-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Sam Fender @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Sam Fender</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1851,7 +1863,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43454424-fontaines-dc-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Westside Cowboy @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Westside Cowboy</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1866,7 +1878,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43447521-fontaines-dc-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Westside Cowboy @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Westside Cowboy</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1881,7 +1893,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43466801-steve-hackett-at-berklee-performance-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Steve Hackett @ Berklee Performance Center</a></h3>
     <p class="meta">Berklee Performance Center</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Steve Hackett</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1896,7 +1908,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43560615-temples-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Temples @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 8">#8</span><span>Temples</span><strong>11 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1911,7 +1923,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43560615-temples-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Temples @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 8">#8</span><span>Temples</span><strong>11 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1926,7 +1938,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43440419-a-perfect-circle-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Cult @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>The Cult</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1941,7 +1953,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43472648-wombats-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Lathums @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 6">#6</span><span>The Lathums</span><strong>14 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1956,7 +1968,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43472648-wombats-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Wombats @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>The Wombats</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1971,7 +1983,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43560627-crowded-house-at-shubert-theatre-boch-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Crowded House @ Shubert Theatre, Boch Center</a></h3>
     <p class="meta">Shubert Theatre, Boch Center</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Crowded House</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -1986,7 +1998,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43551451-elbow-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elbow @ Royale Boston</a></h3>
     <p class="meta">Royale Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Elbow</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2001,7 +2013,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43551451-elbow-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elbow @ Royale Boston</a></h3>
     <p class="meta">Royale Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Elbow</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2016,7 +2028,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43477642-angine-de-poitrine-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Angine de Poitrine @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Angine de Poitrine</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2031,7 +2043,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43504014-nick-cave-at-shubert-theatre-boch-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Nick Cave @ Shubert Theatre, Boch Center</a></h3>
     <p class="meta">Shubert Theatre, Boch Center</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Nick Cave</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2046,7 +2058,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43503865-nick-cave-at-shubert-theatre-boch-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Nick Cave @ Shubert Theatre, Boch Center</a></h3>
     <p class="meta">Shubert Theatre, Boch Center</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Nick Cave</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2061,7 +2073,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43561279-trixie-mattel-at-big-night-live?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Trixie Mattel @ Big Night Live</a></h3>
     <p class="meta">Big Night Live</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Trixie Mattel</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2076,7 +2088,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43507104-antony-szmierek-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Getdown Services @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Getdown Services</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2091,7 +2103,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43526389-ron-gallo-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ron Gallo @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Ron Gallo</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2106,7 +2118,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43526389-ron-gallo-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ron Gallo @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Ron Gallo</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2121,7 +2133,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43486614-frank-turner-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Frank Turner @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Frank Turner</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2136,7 +2148,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43486620-frank-turner-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Frank Turner @ House of Blues - Boston</a></h3>
     <p class="meta">House of Blues - Boston</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Frank Turner</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2151,7 +2163,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43476942-clap-your-hands-say-yeah-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Clap Your Hands Say Yeah @ The Sinclair</a></h3>
     <p class="meta">The Sinclair</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Clap Your Hands Say Yeah</span><strong>3 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2166,7 +2178,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43445501-carly-rae-jepsen-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Carly Rae Jepsen @ MGM Music Hall at Fenway</a></h3>
     <p class="meta">MGM Music Hall at Fenway</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Carly Rae Jepsen</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2181,7 +2193,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43227031-airborne-toxic-event-at-orpheum-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Airborne Toxic Event @ Orpheum Theatre</a></h3>
     <p class="meta">Orpheum Theatre</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 4">#4</span><span>The Airborne Toxic Event</span><strong>16 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2196,7 +2208,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43477619-queens-of-the-stone-age-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Pixies @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Pixies</span><strong>5 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2211,7 +2223,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43477619-queens-of-the-stone-age-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Queens of the Stone Age @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Queens of the Stone Age</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2226,7 +2238,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43477619-queens-of-the-stone-age-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Wheelchair Sports Camp @ TD Garden</a></h3>
     <p class="meta">TD Garden</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Wheelchair Sports Camp</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2241,7 +2253,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43491150-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Noah Kahan</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2256,7 +2268,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43491151-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Noah Kahan</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2271,7 +2283,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43491152-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Noah Kahan</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2286,7 +2298,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43491153-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Noah Kahan</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2301,7 +2313,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/festivals/54251-green-river/id/43522189-green-river-festival-2027?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Death Cab for Cutie @ Franklin County Fairgrounds</a></h3>
     <p class="meta">Franklin County Fairgrounds</p>
     <p class="meta">Greenfield, MA</p>
-    
+    <div class="artist-likes"><span>Death Cab for Cutie</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2316,7 +2328,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43521796-big-thief-at-green-river-music-festival?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Big Thief @ Green River Music Festival</a></h3>
     <p class="meta">Green River Music Festival</p>
     <p class="meta">Greenfield, MA</p>
-    
+    <div class="artist-likes"><span>Big Thief</span><strong>2 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2331,7 +2343,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43509851-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Noah Kahan</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2346,7 +2358,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43509857-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Noah Kahan</span><strong>6 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2361,7 +2373,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43511028-earth-tongue-at-middle-east-upstairs?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Earth Tongue @ Middle East - Upstairs</a></h3>
     <p class="meta">Middle East - Upstairs</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Earth Tongue</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2376,7 +2388,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43511028-earth-tongue-at-middle-east?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Earth Tongue @ The Middle East</a></h3>
     <p class="meta">The Middle East</p>
     <p class="meta">Cambridge, MA</p>
-    
+    <div class="artist-likes"><span>Earth Tongue</span><strong>1 liked song</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2391,7 +2403,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43559416-311-at-xfinity-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">311 @ Xfinity Center</a></h3>
     <p class="meta">Xfinity Center</p>
     <p class="meta">Mansfield, MA</p>
-    
+    <div class="artist-likes"><span>311</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2406,7 +2418,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43550162-foo-fighters-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Foo Fighters @ Fenway Park</a></h3>
     <p class="meta">Fenway Park</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 2">#2</span><span>Foo Fighters</span><strong>39 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2421,7 +2433,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43524311-jason-isbell-and-the-400-unit-at-roadrunner?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Jason Isbell and the 400 Unit @ Roadrunner</a></h3>
     <p class="meta">Roadrunner</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>Jason Isbell and the 400 Unit</span><strong>4 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2436,7 +2448,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43556897-all-time-low-at-leader-bank-pavilion?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">All Time Low @ Leader Bank Pavilion</a></h3>
     <p class="meta">Leader Bank Pavilion</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>All Time Low</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2451,7 +2463,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43563975-all-time-low-at-leader-bank-pavilion?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">All Time Low @ Leader Bank Pavilion</a></h3>
     <p class="meta">Leader Bank Pavilion</p>
     <p class="meta">Boston, MA</p>
-    
+    <div class="artist-likes"><span>All Time Low</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2466,7 +2478,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43554759-u2-at-gillette-stadium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">U2 @ Gillette Stadium</a></h3>
     <p class="meta">Gillette Stadium</p>
     <p class="meta">Foxborough, MA</p>
-    
+    <div class="artist-likes"><span class="rank" aria-label="Rank 1">#1</span><span>U2</span><strong>271 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2481,7 +2493,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43538672-stephen-wilson-jr-at-gillette-stadium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Stephen Wilson Jr. @ Gillette Stadium</a></h3>
     <p class="meta">Gillette Stadium</p>
     <p class="meta">Foxborough, MA</p>
-    
+    <div class="artist-likes"><span>Stephen Wilson Jr.</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2496,7 +2508,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43563060-stephen-wilson-jr-at-gillette-stadium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Stephen Wilson Jr. @ Gillette Stadium</a></h3>
     <p class="meta">Gillette Stadium</p>
     <p class="meta">Foxborough, MA</p>
-    
+    <div class="artist-likes"><span>Stephen Wilson Jr.</span><strong>0 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
@@ -2511,14 +2523,14 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
     <h3><a href="https://www.songkick.com/concerts/43504049-kings-of-leon-at-xfinity-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Kings of Leon @ Xfinity Center</a></h3>
     <p class="meta">Xfinity Center</p>
     <p class="meta">Mansfield, MA</p>
-    
+    <div class="artist-likes"><span>Kings of Leon</span><strong>8 liked songs</strong></div>
   </div>
   <div class="badge">on playlist</div>
 </article>
 
   </section>
 
-  <p class="foot">Generated 2026-12-14 02:05 UTC · source upcoming shows state</p>
+  <p class="foot">Generated 2026-12-14 02:17 UTC · source upcoming shows state</p>
 </main>
 </body>
 </html>
