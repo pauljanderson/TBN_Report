@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Upcoming Shows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #12201c;
+  --muted: #4a5c55;
+  --paper: #f3efe6;
+  --panel: rgba(255,252,246,0.82);
+  --line: rgba(18,32,28,0.12);
+  --head: #0f6b5c;
+  --head-soft: #d7f0ea;
+  --trib: #8a4b1f;
+  --trib-soft: #f3e1cf;
+  --glow: #c8f27a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(200,242,122,0.35), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(15,107,92,0.18), transparent 50%),
+    linear-gradient(180deg, #e7f2ec 0%, var(--paper) 40%, #ebe4d7 100%);
+  min-height: 100vh;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.hero {
+  padding: 1.5rem 0 2rem;
+  animation: rise 0.7s ease-out both;
+}
+.brand {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.75rem;
+}
+.lede {
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0 0 1.25rem;
+}
+.stats {
+  display: flex; flex-wrap: wrap; gap: 0.6rem 1rem;
+  color: var(--muted); font-size: 0.92rem;
+}
+.stats strong { color: var(--ink); font-weight: 600; }
+.legend { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
+.legend span {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.7rem; border-radius: 999px; font-size: 0.85rem;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.swatch { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.swatch.head { background: var(--head); }
+.swatch.trib { background: var(--trib); }
+.month {
+  margin: 1.75rem 0 2.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 1rem 1rem 1.25rem;
+  backdrop-filter: blur(8px);
+  animation: rise 0.8s ease-out both;
+}
+.month h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.6rem;
+  margin: 0.25rem 0.4rem 0.9rem;
+}
+.cal { width: 100%; border-collapse: separate; border-spacing: 0.35rem; table-layout: fixed; }
+.cal th {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); font-weight: 600; padding: 0.2rem;
+}
+.cal td.day {
+  vertical-align: top;
+  height: 7.2rem;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.4rem;
+}
+.cal td.out { background: transparent; border-color: transparent; }
+.cal td.today { outline: 2px solid var(--glow); outline-offset: -2px; }
+.cal td.has-shows { background: rgba(255,255,255,0.88); }
+.dom { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+.chips { display: flex; flex-direction: column; gap: 0.2rem; }
+.chip {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  padding: 0.22rem 0.35rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.chip:hover { transform: translateY(-1px); filter: brightness(0.97); }
+.chip-head { background: var(--head-soft); color: var(--head); }
+.chip-trib { background: var(--trib-soft); color: var(--trib); }
+.more { font-size: 0.7rem; color: var(--muted); padding-left: 0.2rem; }
+.list-head {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.8rem;
+  margin: 2.5rem 0 1rem;
+}
+.show {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.65rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  animation: rise 0.6s ease-out both;
+}
+.show:nth-child(odd) { animation-delay: 0.03s; }
+.show .when { font-variant-numeric: tabular-nums; }
+.show .dow { display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--head); }
+.show.tribute .dow { color: var(--trib); }
+.show .date { display: block; font-weight: 600; }
+.show .time { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
+.show h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  margin: 0 0 0.35rem;
+  line-height: 1.2;
+}
+.show h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+.show h3 a:hover { border-bottom-color: currentColor; }
+.show .meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.show .matched { margin-top: 0.35rem; font-size: 0.8rem; opacity: 0.85; }
+.badge {
+  align-self: start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.show.headliner .badge { background: var(--head-soft); color: var(--head); }
+.show.tribute .badge { background: var(--trib-soft); color: var(--trib); }
+.empty { color: var(--muted); }
+.foot { margin-top: 2rem; color: var(--muted); font-size: 0.85rem; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 1rem 0.6rem; }
+  .month { padding: 0.5rem 0.1rem; }
+  .cal { border-spacing: 2px; }
+  .cal td.day { height: 3rem; padding: 2px; }
+  .chip { font-size: 0.75rem; padding: 0.5rem 1px; }
+  .show .body { overflow-wrap: anywhere; }
+  .show { grid-template-columns: 1fr; gap: 0.4rem; }
+  .badge { justify-self: start; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1 class="brand">Upcoming Shows</h1>
+    <p class="lede">Who's playing near you, where, and when — from your local upcoming-shows sync. Dates use venue-local time (US state timezone when the event has no zone). Headliners and openers/co-bills feed the Spotify playlist; tributes stay on the calendar only.</p>
+    <div class="stats">
+      <a href="#all-shows">Jump to show list</a>
+      <span><strong>115</strong> shows</span>
+      <span><strong>115</strong> headliner</span>
+      <span><strong>0</strong> tribute (calendar only)</span>
+      <span>states <strong>MA, RI</strong></span>
+      <span>window <strong>365d</strong></span>
+    </div>
+    <div class="legend">
+      <span><i class="swatch head"></i> Playing (playlist)</span>
+      <span><i class="swatch trib"></i> Tribute (calendar only)</span>
+    </div>
+  </header>
+
+  
+<section class="month" id="m-2026-12">
+  <h2>December 2026</h2>
+  <table class="cal" aria-label="December 2026">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td></tr><tr><td class="day has-shows today"><div class="dom">13</div><div class="chips"><a class="chip chip-head" href="#show-1797210000-an-evening-with-lord-huron" title="An Evening with Lord Huron
+MGM Music Hall at Fenway
+Boston, MA
+2026-12-13 20:00 EST
+matched: Lord Huron">An Evening with Lord Huron</a></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">17</div><div class="chips"><a class="chip chip-head" href="#show-1797483600-carissa-johnson-sally-o-brien-s" title="Carissa Johnson @ Sally O&#x27;Brien&#x27;s
+Sally O&#x27;Brien&#x27;s
+Somerville, MA
+2026-12-17 00:00 EST
+matched: Carissa Johnson">Carissa Johnson @ Sally O&#x27;Brien&#x27;s</a></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">19</div><div class="chips"><a class="chip chip-head" href="#show-1797728400-american-football-palladium" title="American Football @ Palladium
+Palladium
+Worcester, MA
+2026-12-19 20:00 EST
+matched: American Football">American Football @ Palladium</a></div></td></tr><tr><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">29</div><div class="chips"><a class="chip chip-head" href="#show-1798588800-fantastic-cat-iron-horse-music-hall" title="Fantastic Cat @ Iron Horse Music Hall
+Iron Horse Music Hall
+Northampton, MA
+2026-12-29 19:00 EST
+matched: Fantastic Cat">Fantastic Cat @ Iron Horse Music Hall</a></div></td><td class="day has-shows"><div class="dom">30</div><div class="chips"><a class="chip chip-head" href="#show-1798675200-fantastic-cat-iron-horse-music-hall" title="Fantastic Cat @ Iron Horse Music Hall
+Iron Horse Music Hall
+Northampton, MA
+2026-12-30 19:00 EST
+matched: Fantastic Cat">Fantastic Cat @ Iron Horse Music Hall</a><a class="chip chip-head" href="#show-1798677000-deer-tick-city-winery-boston" title="Deer Tick @ City Winery - Boston
+City Winery - Boston
+Boston, MA
+2026-12-30 19:30 EST
+matched: Deer Tick">Deer Tick @ City Winery - Boston</a></div></td><td class="day has-shows"><div class="dom">31</div><div class="chips"><a class="chip chip-head" href="#show-1798761600-tauk-house-of-blues-boston" title="TAUK @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2026-12-31 19:00 EST
+matched: TAUK">TAUK @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1798769700-deer-tick-city-winery-boston" title="Deer Tick @ City Winery - Boston
+City Winery - Boston
+Boston, MA
+2026-12-31 21:15 EST
+matched: Deer Tick">Deer Tick @ City Winery - Boston</a></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-01">
+  <h2>January 2027</h2>
+  <table class="cal" aria-label="January 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">7</div><div class="chips"><a class="chip chip-head" href="#show-1799298000-kiwi-jr-deep-cuts" title="Kiwi Jr. @ Deep Cuts
+Deep Cuts
+Medford, MA
+2027-01-07 00:00 EST
+matched: Kiwi jr.">Kiwi Jr. @ Deep Cuts</a></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">15</div><div class="chips"><a class="chip chip-head" href="#show-1800061200-jess-williamson-the-sinclair" title="Jess Williamson @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-01-15 20:00 EST
+matched: Jess Williamson">Jess Williamson @ The Sinclair</a><a class="chip chip-head" href="#show-1800061200-rage-against-the-machine-the-cabot" title="Rage Against The Machine @ The Cabot
+The Cabot
+Beverly, MA
+2027-01-15 20:00 EST
+matched: Rage Against The Machine">Rage Against The Machine @ The Cabot</a></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td></tr><tr><td class="day has-shows"><div class="dom">17</div><div class="chips"><a class="chip chip-head" href="#show-1800234000-macy-todd-mgm-music-hall-at-fenway" title="Macy Todd @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-01-17 20:00 EST
+matched: Macy Todd">Macy Todd @ MGM Music Hall at Fenway</a></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">23</div><div class="chips"><a class="chip chip-head" href="#show-1800750600-the-smithereens-city-winery-boston" title="The Smithereens @ City Winery - Boston
+City Winery - Boston
+Boston, MA
+2027-01-23 19:30 EST
+matched: The Smithereens">The Smithereens @ City Winery - Boston</a><a class="chip chip-head" href="#show-1800750600-titus-andronicus-f-te-music-hall" title="Titus Andronicus @ Fête Music Hall
+Fête Music Hall
+Providence, RI
+2027-01-23 19:30 EST
+matched: Titus Andronicus">Titus Andronicus @ Fête Music Hall</a></div></td></tr><tr><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">31</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-02">
+  <h2>February 2027</h2>
+  <table class="cal" aria-label="February 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">4</div><div class="chips"><a class="chip chip-head" href="#show-1801717200-wednesday-roadrunner" title="Wednesday @ Roadrunner
+Roadrunner
+Boston, MA
+2027-02-04 00:00 EST
+matched: Wednesday">Wednesday @ Roadrunner</a></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td></tr><tr><td class="day has-shows"><div class="dom">7</div><div class="chips"><a class="chip chip-head" href="#show-1802044800-the-lemonheads-greenwich-odeum" title="The Lemonheads @ Greenwich Odeum
+Greenwich Odeum
+East Greenwich, RI
+2027-02-07 19:00 EST
+matched: The Lemonheads">The Lemonheads @ Greenwich Odeum</a></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">9</div><div class="chips"><a class="chip chip-head" href="#show-1802219400-ani-difranco-groton-hill-music-center" title="Ani DiFranco @ Groton Hill Music Center
+Groton Hill Music Center
+Groton, MA
+2027-02-09 19:30 EST
+matched: Ani DiFranco">Ani DiFranco @ Groton Hill Music Center</a><a class="chip chip-head" href="#show-1802221200-brown-horse-the-rockwell" title="Brown Horse @ The Rockwell
+The Rockwell
+Somerville, MA
+2027-02-09 20:00 EST
+matched: Brown Horse">Brown Horse @ The Rockwell</a></div></td><td class="day has-shows"><div class="dom">10</div><div class="chips"><a class="chip chip-head" href="#show-1802305800-ani-difranco-groton-hill-music-center" title="Ani DiFranco @ Groton Hill Music Center
+Groton Hill Music Center
+Groton, MA
+2027-02-10 19:30 EST
+matched: Ani DiFranco">Ani DiFranco @ Groton Hill Music Center</a><a class="chip chip-head" href="#show-1802305800-the-lemonheads-brighton-music-hall" title="The Lemonheads @ Brighton Music Hall
+Brighton Music Hall
+Boston, MA
+2027-02-10 19:30 EST
+matched: The Lemonheads">The Lemonheads @ Brighton Music Hall</a><a class="chip chip-head" href="#show-1802309400-cloud-nothings-the-sinclair" title="Cloud Nothings @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-02-10 20:30 EST
+matched: Cloud Nothings">Cloud Nothings @ The Sinclair</a></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">13</div><div class="chips"><a class="chip chip-head" href="#show-1802556000-goldfinger-house-of-blues-boston" title="Goldfinger @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-02-13 17:00 EST
+matched: Goldfinger">Goldfinger @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1802563200-lucinda-williams-academy-of-music-theatre" title="Lucinda Williams @ Academy of Music Theatre
+Academy of Music Theatre
+Northampton, MA
+2027-02-13 19:00 EST
+matched: Lucinda Williams">Lucinda Williams @ Academy of Music Theatre</a><a class="chip chip-head" href="#show-1802565000-lucinda-williams-the-academy-of-music-theatre" title="Lucinda Williams @ The Academy of Music Theatre
+The Academy of Music Theatre
+Northampton, MA
+2027-02-13 19:30 EST
+matched: Lucinda Williams">Lucinda Williams @ The Academy of Music Theatre</a></div></td></tr><tr><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">15</div><div class="chips"><a class="chip chip-head" href="#show-1802736000-snail-mail-the-sinclair" title="Snail Mail @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-02-15 19:00 EST
+matched: Snail Mail">Snail Mail @ The Sinclair</a></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day"><div class="dom">17</div><div class="chips"></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">20</div><div class="chips"><a class="chip chip-head" href="#show-1803168000-dan-reeder-center-for-arts-at-the-armory" title="Dan Reeder @ Center for Arts at the Armory
+Center for Arts at the Armory
+Somerville, MA
+2027-02-20 19:00 EST
+matched: Dan Reeder">Dan Reeder @ Center for Arts at the Armory</a></div></td></tr><tr><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">27</div><div class="chips"><a class="chip chip-head" href="#show-1803776400-guster-mgm-music-hall-at-fenway" title="Guster @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-02-27 20:00 EST
+matched: Guster">Guster @ MGM Music Hall at Fenway</a></div></td></tr><tr><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-03">
+  <h2>March 2027</h2>
+  <table class="cal" aria-label="March 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day has-shows"><div class="dom">1</div><div class="chips"><a class="chip chip-head" href="#show-1803949200-gracie-abrams-td-garden" title="Gracie Abrams @ TD Garden
+TD Garden
+Boston, MA
+2027-03-01 20:00 EST
+matched: Gracie Abrams">Gracie Abrams @ TD Garden</a></div></td><td class="day has-shows"><div class="dom">2</div><div class="chips"><a class="chip chip-head" href="#show-1804035600-gracie-abrams-td-garden" title="Gracie Abrams @ TD Garden
+TD Garden
+Boston, MA
+2027-03-02 20:00 EST
+matched: Gracie Abrams">Gracie Abrams @ TD Garden</a></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">5</div><div class="chips"><a class="chip chip-head" href="#show-1804291200-greta-van-fleet-td-garden" title="Greta Van Fleet @ TD Garden
+TD Garden
+Boston, MA
+2027-03-05 19:00 EST
+matched: Greta Van Fleet">Greta Van Fleet @ TD Garden</a></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">10</div><div class="chips"><a class="chip chip-head" href="#show-1804723200-dropkick-murphys-massmutual-center" title="Dropkick Murphys @ MassMutual Center
+MassMutual Center
+Springfield, MA
+2027-03-10 19:00 EST
+matched: Dropkick Murphys">Dropkick Murphys @ MassMutual Center</a></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">12</div><div class="chips"><a class="chip chip-head" href="#show-1804896000-dropkick-murphys-mgm-music-hall-at-fenway" title="Dropkick Murphys @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-03-12 19:00 EST
+matched: Dropkick Murphys">Dropkick Murphys @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">13</div><div class="chips"><a class="chip chip-head" href="#show-1804982400-dinosaur-jr-house-of-blues-boston" title="Dinosaur Jr. @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-03-13 19:00 EST
+matched: Dinosaur Jr.">Dinosaur Jr. @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1804982400-dropkick-murphys-mgm-music-hall-at-fenway" title="Dropkick Murphys @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-03-13 19:00 EST
+matched: Dropkick Murphys">Dropkick Murphys @ MGM Music Hall at Fenway</a></div></td></tr><tr><td class="day has-shows"><div class="dom">14</div><div class="chips"><a class="chip chip-head" href="#show-1805054400-brian-fallon-mgm-music-hall-at-fenway" title="Brian Fallon @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-03-14 16:00 EDT
+matched: Brian Fallon">Brian Fallon @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">15</div><div class="chips"><a class="chip chip-head" href="#show-1805083200-hurray-for-the-riff-raff-paradise-rock-club" title="Hurray for the Riff Raff @ Paradise Rock Club
+Paradise Rock Club
+Boston, MA
+2027-03-15 00:00 EDT
+matched: Hurray For The Riff Raff">Hurray for the Riff Raff @ Paradise Rock Club</a></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">17</div><div class="chips"><a class="chip chip-head" href="#show-1805256000-the-sophs-royale-boston" title="The Sophs @ Royale Boston
+Royale Boston
+Boston, MA
+2027-03-17 00:00 EDT
+matched: The Sophs">The Sophs @ Royale Boston</a><a class="chip chip-head" href="#show-1805317200-dropkick-murphys-house-of-blues-boston" title="Dropkick Murphys @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-03-17 17:00 EDT
+matched: Dropkick Murphys">Dropkick Murphys @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1805320800-gang-of-youths-royale-boston" title="Gang of Youths @ Royale Boston
+Royale Boston
+Boston, MA
+2027-03-17 18:00 EDT
+matched: Gang of Youths">Gang of Youths @ Royale Boston</a></div></td><td class="day has-shows"><div class="dom">18</div><div class="chips"><a class="chip chip-head" href="#show-1805410800-blondshell-house-of-blues-boston" title="Blondshell @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-03-18 19:00 EDT
+matched: Blondshell">Blondshell @ House of Blues - Boston</a></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">22</div><div class="chips"><a class="chip chip-head" href="#show-1805688000-superchunk-the-drake" title="Superchunk @ The Drake
+The Drake
+Amherst, MA
+2027-03-22 00:00 EDT
+matched: Superchunk">Superchunk @ The Drake</a><a class="chip chip-head" href="#show-1805760000-superchunk-the-drake" title="Superchunk @ The Drake
+The Drake
+Amherst, MA
+2027-03-22 20:00 EDT
+matched: Superchunk">Superchunk @ The Drake</a><a class="chip chip-head" href="#show-1805760000-tanner-york-the-drake" title="Tanner York @ The Drake
+The Drake
+Amherst, MA
+2027-03-22 20:00 EDT
+matched: Tanner York">Tanner York @ The Drake</a></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">26</div><div class="chips"><a class="chip chip-head" href="#show-1806105600-collective-soul-bally-s-event-center" title="Collective Soul @ Bally&#x27;s Event Center
+Bally&#x27;s Event Center
+Lincoln, RI
+2027-03-26 20:00 EDT
+matched: Collective Soul">Collective Soul @ Bally&#x27;s Event Center</a><a class="chip chip-head" href="#show-1806105600-sprints-roadrunner" title="SPRINTS @ Roadrunner
+Roadrunner
+Boston, MA
+2027-03-26 20:00 EDT
+matched: SPRINTS">SPRINTS @ Roadrunner</a></div></td><td class="day"><div class="dom">27</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">31</div><div class="chips"><a class="chip chip-head" href="#show-1806537600-calvin-harris-td-garden" title="Calvin Harris @ TD Garden
+TD Garden
+Boston, MA
+2027-03-31 20:00 EDT
+matched: Calvin Harris">Calvin Harris @ TD Garden</a></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-04">
+  <h2>April 2027</h2>
+  <table class="cal" aria-label="April 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day has-shows"><div class="dom">1</div><div class="chips"><a class="chip chip-head" href="#show-1806552000-teenage-fanclub-the-drake" title="Teenage Fanclub @ The Drake
+The Drake
+Amherst, MA
+2027-04-01 00:00 EDT
+matched: Teenage Fanclub">Teenage Fanclub @ The Drake</a><a class="chip chip-head" href="#show-1806624000-calvin-harris-td-garden" title="Calvin Harris @ TD Garden
+TD Garden
+Boston, MA
+2027-04-01 20:00 EDT
+matched: Calvin Harris">Calvin Harris @ TD Garden</a><a class="chip chip-head" href="#show-1806624000-teenage-fanclub-the-drake" title="Teenage Fanclub @ The Drake
+The Drake
+Amherst, MA
+2027-04-01 20:00 EDT
+matched: Teenage Fanclub">Teenage Fanclub @ The Drake</a></div></td><td class="day has-shows"><div class="dom">2</div><div class="chips"><a class="chip chip-head" href="#show-1806703200-bodega-royale-boston" title="BODEGA @ Royale Boston
+Royale Boston
+Boston, MA
+2027-04-02 18:00 EDT
+matched: BODEGA">BODEGA @ Royale Boston</a><a class="chip chip-head" href="#show-1806706800-teenage-fanclub-the-sinclair" title="Teenage Fanclub @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-04-02 19:00 EDT
+matched: Teenage Fanclub">Teenage Fanclub @ The Sinclair</a></div></td><td class="day has-shows"><div class="dom">3</div><div class="chips"><a class="chip chip-head" href="#show-1806775200-the-ocean-blue-providence-performing-arts-center" title="The Ocean Blue @ Providence Performing Arts Center
+Providence Performing Arts Center
+Providence, RI
+2027-04-03 14:00 EDT
+matched: The Ocean Blue">The Ocean Blue @ Providence Performing Arts Center</a></div></td></tr><tr><td class="day has-shows"><div class="dom">4</div><div class="chips"><a class="chip chip-head" href="#show-1806883200-calvin-harris-td-garden" title="Calvin Harris @ TD Garden
+TD Garden
+Boston, MA
+2027-04-04 20:00 EDT
+matched: Calvin Harris">Calvin Harris @ TD Garden</a></div></td><td class="day has-shows"><div class="dom">5</div><div class="chips"><a class="chip chip-head" href="#show-1806969600-todd-rundgren-wilbur-theatre" title="Todd Rundgren @ Wilbur Theatre
+Wilbur Theatre
+Boston, MA
+2027-04-05 20:00 EDT
+matched: Todd Rundgren">Todd Rundgren @ Wilbur Theatre</a></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">7</div><div class="chips"><a class="chip chip-head" href="#show-1807135200-rat-boy-house-of-blues-boston" title="Rat Boy @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-04-07 18:00 EDT
+matched: RAT BOY">Rat Boy @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1807135200-the-interrupters-house-of-blues-boston" title="The Interrupters @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-04-07 18:00 EDT
+matched: The Interrupters">The Interrupters @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1807142400-death-cab-for-cutie-mgm-music-hall-at-fenway" title="Death Cab for Cutie @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-07 20:00 EDT
+matched: Death Cab for Cutie">Death Cab for Cutie @ MGM Music Hall at Fenway</a><a class="chip chip-head" href="#show-1807142400-swapmeet-mgm-music-hall-at-fenway" title="SwapMeet @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-07 20:00 EDT
+matched: Swapmeet">SwapMeet @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">8</div><div class="chips"><a class="chip chip-head" href="#show-1807228800-death-cab-for-cutie-mgm-music-hall-at-fenway" title="Death Cab for Cutie @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-08 20:00 EDT
+matched: Death Cab for Cutie">Death Cab for Cutie @ MGM Music Hall at Fenway</a><a class="chip chip-head" href="#show-1807228800-swapmeet-mgm-music-hall-at-fenway" title="SwapMeet @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-08 20:00 EDT
+matched: Swapmeet">SwapMeet @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">9</div><div class="chips"><a class="chip chip-head" href="#show-1807311600-blackwater-holylight-paradise-rock-club" title="blackwater holylight @ Paradise Rock Club
+Paradise Rock Club
+Boston, MA
+2027-04-09 19:00 EDT
+matched: Blackwater Holylight">blackwater holylight @ Paradise Rock Club</a><a class="chip chip-head" href="#show-1807311600-elder-paradise-rock-club" title="Elder @ Paradise Rock Club
+Paradise Rock Club
+Boston, MA
+2027-04-09 19:00 EDT
+matched: Elder">Elder @ Paradise Rock Club</a><a class="chip chip-head" href="#show-1807315200-blackwater-holylight-paradise-rock-club" title="blackwater holylight @ Paradise Rock Club
+Paradise Rock Club
+Boston, MA
+2027-04-09 20:00 EDT
+matched: Blackwater Holylight">blackwater holylight @ Paradise Rock Club</a><a class="chip chip-head" href="#show-1807315200-elder-paradise-rock-club" title="Elder @ Paradise Rock Club
+Paradise Rock Club
+Boston, MA
+2027-04-09 20:00 EDT
+matched: Elder">Elder @ Paradise Rock Club</a></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">12</div><div class="chips"><a class="chip chip-head" href="#show-1807570800-ash-brighton-music-hall" title="Ash @ Brighton Music Hall
+Brighton Music Hall
+Boston, MA
+2027-04-12 19:00 EDT
+matched: Ash">Ash @ Brighton Music Hall</a><a class="chip chip-head" href="#show-1807574400-ash-brighton-music-hall" title="Ash @ Brighton Music Hall
+Brighton Music Hall
+Boston, MA
+2027-04-12 20:00 EDT
+matched: Ash">Ash @ Brighton Music Hall</a></div></td><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">15</div><div class="chips"><a class="chip chip-head" href="#show-1807830000-diiv-the-sinclair" title="DIIV @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-04-15 19:00 EDT
+matched: DIIV">DIIV @ The Sinclair</a></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">17</div><div class="chips"><a class="chip chip-head" href="#show-1808006400-ty-segall-f-te-music-hall" title="Ty Segall @ Fête Music Hall
+Fête Music Hall
+Providence, RI
+2027-04-17 20:00 EDT
+matched: Ty Segall">Ty Segall @ Fête Music Hall</a></div></td></tr><tr><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">20</div><div class="chips"><a class="chip chip-head" href="#show-1808265600-sam-fender-mgm-music-hall-at-fenway" title="Sam Fender @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-20 20:00 EDT
+matched: Sam Fender">Sam Fender @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">21</div><div class="chips"><a class="chip chip-head" href="#show-1808352000-sam-fender-mgm-music-hall-at-fenway" title="Sam Fender @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-21 20:00 EDT
+matched: Sam Fender">Sam Fender @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">22</div><div class="chips"><a class="chip chip-head" href="#show-1808438400-westside-cowboy-mgm-music-hall-at-fenway" title="Westside Cowboy @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-22 20:00 EDT
+matched: Westside Cowboy">Westside Cowboy @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">23</div><div class="chips"><a class="chip chip-head" href="#show-1808524800-westside-cowboy-mgm-music-hall-at-fenway" title="Westside Cowboy @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-23 20:00 EDT
+matched: Westside Cowboy">Westside Cowboy @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">24</div><div class="chips"><a class="chip chip-head" href="#show-1808609400-steve-hackett-berklee-performance-center" title="Steve Hackett @ Berklee Performance Center
+Berklee Performance Center
+Boston, MA
+2027-04-24 19:30 EDT
+matched: Steve Hackett">Steve Hackett @ Berklee Performance Center</a></div></td></tr><tr><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">26</div><div class="chips"><a class="chip chip-head" href="#show-1808780400-temples-the-sinclair" title="Temples @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-04-26 19:00 EDT
+matched: Temples">Temples @ The Sinclair</a><a class="chip chip-head" href="#show-1808784000-temples-the-sinclair" title="Temples @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-04-26 20:00 EDT
+matched: Temples">Temples @ The Sinclair</a></div></td><td class="day has-shows"><div class="dom">27</div><div class="chips"><a class="chip chip-head" href="#show-1808870400-the-cult-mgm-music-hall-at-fenway" title="The Cult @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-04-27 20:00 EDT
+matched: The Cult">The Cult @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">28</div><div class="chips"><a class="chip chip-head" href="#show-1808953200-the-lathums-house-of-blues-boston" title="The Lathums @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-04-28 19:00 EDT
+matched: The Lathums">The Lathums @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1808953200-the-wombats-house-of-blues-boston" title="The Wombats @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-04-28 19:00 EDT
+matched: The Wombats">The Wombats @ House of Blues - Boston</a></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-05">
+  <h2>May 2027</h2>
+  <table class="cal" aria-label="May 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day has-shows"><div class="dom">1</div><div class="chips"><a class="chip chip-head" href="#show-1809216000-crowded-house-shubert-theatre-boch-center" title="Crowded House @ Shubert Theatre, Boch Center
+Shubert Theatre, Boch Center
+Boston, MA
+2027-05-01 20:00 EDT
+matched: Crowded House">Crowded House @ Shubert Theatre, Boch Center</a></div></td></tr><tr><td class="day has-shows"><div class="dom">2</div><div class="chips"><a class="chip chip-head" href="#show-1809298800-elbow-royale-boston" title="Elbow @ Royale Boston
+Royale Boston
+Boston, MA
+2027-05-02 19:00 EDT
+matched: Elbow">Elbow @ Royale Boston</a><a class="chip chip-head" href="#show-1809302400-elbow-royale-boston" title="Elbow @ Royale Boston
+Royale Boston
+Boston, MA
+2027-05-02 20:00 EDT
+matched: Elbow">Elbow @ Royale Boston</a></div></td><td class="day has-shows"><div class="dom">3</div><div class="chips"><a class="chip chip-head" href="#show-1809388800-angine-de-poitrine-mgm-music-hall-at-fenway" title="Angine de Poitrine @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-05-03 20:00 EDT
+matched: Angine de Poitrine">Angine de Poitrine @ MGM Music Hall at Fenway</a></div></td><td class="day has-shows"><div class="dom">4</div><div class="chips"><a class="chip chip-head" href="#show-1809473400-nick-cave-shubert-theatre-boch-center" title="Nick Cave @ Shubert Theatre, Boch Center
+Shubert Theatre, Boch Center
+Boston, MA
+2027-05-04 19:30 EDT
+matched: Nick Cave">Nick Cave @ Shubert Theatre, Boch Center</a></div></td><td class="day has-shows"><div class="dom">5</div><div class="chips"><a class="chip chip-head" href="#show-1809559800-nick-cave-shubert-theatre-boch-center" title="Nick Cave @ Shubert Theatre, Boch Center
+Shubert Theatre, Boch Center
+Boston, MA
+2027-05-05 19:30 EDT
+matched: Nick Cave">Nick Cave @ Shubert Theatre, Boch Center</a></div></td><td class="day has-shows"><div class="dom">6</div><div class="chips"><a class="chip chip-head" href="#show-1809648000-trixie-mattel-big-night-live" title="Trixie Mattel @ Big Night Live
+Big Night Live
+Boston, MA
+2027-05-06 20:00 EDT
+matched: Trixie Mattel">Trixie Mattel @ Big Night Live</a></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">8</div><div class="chips"><a class="chip chip-head" href="#show-1809820800-getdown-services-the-sinclair" title="Getdown Services @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-05-08 20:00 EDT
+matched: Getdown Services">Getdown Services @ The Sinclair</a></div></td></tr><tr><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">12</div><div class="chips"><a class="chip chip-head" href="#show-1810162800-ron-gallo-the-sinclair" title="Ron Gallo @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-05-12 19:00 EDT
+matched: Ron Gallo">Ron Gallo @ The Sinclair</a><a class="chip chip-head" href="#show-1810166400-ron-gallo-the-sinclair" title="Ron Gallo @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-05-12 20:00 EDT
+matched: Ron Gallo">Ron Gallo @ The Sinclair</a></div></td><td class="day has-shows"><div class="dom">13</div><div class="chips"><a class="chip chip-head" href="#show-1810247400-frank-turner-house-of-blues-boston" title="Frank Turner @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-05-13 18:30 EDT
+matched: Frank Turner">Frank Turner @ House of Blues - Boston</a></div></td><td class="day has-shows"><div class="dom">14</div><div class="chips"><a class="chip chip-head" href="#show-1810333800-frank-turner-house-of-blues-boston" title="Frank Turner @ House of Blues - Boston
+House of Blues - Boston
+Boston, MA
+2027-05-14 18:30 EDT
+matched: Frank Turner">Frank Turner @ House of Blues - Boston</a><a class="chip chip-head" href="#show-1810339200-clap-your-hands-say-yeah-the-sinclair" title="Clap Your Hands Say Yeah @ The Sinclair
+The Sinclair
+Cambridge, MA
+2027-05-14 20:00 EDT
+matched: Clap Your Hands Say Yeah">Clap Your Hands Say Yeah @ The Sinclair</a></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day"><div class="dom">17</div><div class="chips"></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">19</div><div class="chips"><a class="chip chip-head" href="#show-1810769400-carly-rae-jepsen-mgm-music-hall-at-fenway" title="Carly Rae Jepsen @ MGM Music Hall at Fenway
+MGM Music Hall at Fenway
+Boston, MA
+2027-05-19 19:30 EDT
+matched: Carly Rae Jepsen">Carly Rae Jepsen @ MGM Music Hall at Fenway</a></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">22</div><div class="chips"><a class="chip chip-head" href="#show-1811030400-the-airborne-toxic-event-orpheum-theatre" title="The Airborne Toxic Event @ Orpheum Theatre
+Orpheum Theatre
+Boston, MA
+2027-05-22 20:00 EDT
+matched: The Airborne Toxic Event">The Airborne Toxic Event @ Orpheum Theatre</a></div></td></tr><tr><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">24</div><div class="chips"><a class="chip chip-head" href="#show-1811197800-pixies-td-garden" title="Pixies @ TD Garden
+TD Garden
+Boston, MA
+2027-05-24 18:30 EDT
+matched: Pixies">Pixies @ TD Garden</a><a class="chip chip-head" href="#show-1811197800-queens-of-the-stone-age-td-garden" title="Queens of the Stone Age @ TD Garden
+TD Garden
+Boston, MA
+2027-05-24 18:30 EDT
+matched: Queens of the Stone Age">Queens of the Stone Age @ TD Garden</a><a class="chip chip-head" href="#show-1811197800-wheelchair-sports-camp-td-garden" title="Wheelchair Sports Camp @ TD Garden
+TD Garden
+Boston, MA
+2027-05-24 18:30 EDT
+matched: Wheelchair Sports Camp">Wheelchair Sports Camp @ TD Garden</a></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">29</div><div class="chips"><a class="chip chip-head" href="#show-1811628000-noah-kahan-fenway-park" title="Noah Kahan @ Fenway Park
+Fenway Park
+Boston, MA
+2027-05-29 18:00 EDT
+matched: Noah Kahan">Noah Kahan @ Fenway Park</a></div></td></tr><tr><td class="day has-shows"><div class="dom">30</div><div class="chips"><a class="chip chip-head" href="#show-1811714400-noah-kahan-fenway-park" title="Noah Kahan @ Fenway Park
+Fenway Park
+Boston, MA
+2027-05-30 18:00 EDT
+matched: Noah Kahan">Noah Kahan @ Fenway Park</a></div></td><td class="day"><div class="dom">31</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-06">
+  <h2>June 2027</h2>
+  <table class="cal" aria-label="June 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day has-shows"><div class="dom">1</div><div class="chips"><a class="chip chip-head" href="#show-1811887200-noah-kahan-fenway-park" title="Noah Kahan @ Fenway Park
+Fenway Park
+Boston, MA
+2027-06-01 18:00 EDT
+matched: Noah Kahan">Noah Kahan @ Fenway Park</a></div></td><td class="day has-shows"><div class="dom">2</div><div class="chips"><a class="chip chip-head" href="#show-1811973600-noah-kahan-fenway-park" title="Noah Kahan @ Fenway Park
+Fenway Park
+Boston, MA
+2027-06-02 18:00 EDT
+matched: Noah Kahan">Noah Kahan @ Fenway Park</a></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day"><div class="dom">17</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">18</div><div class="chips"><a class="chip chip-head" href="#show-1813291200-death-cab-for-cutie-franklin-county-fairgrounds" title="Death Cab for Cutie @ Franklin County Fairgrounds
+Franklin County Fairgrounds
+Greenfield, MA
+2027-06-18 00:00 EDT
+matched: Death Cab for Cutie">Death Cab for Cutie @ Franklin County Fairgrounds</a><a class="chip chip-head" href="#show-1813359600-big-thief-green-river-music-festival" title="Big Thief @ Green River Music Festival
+Green River Music Festival
+Greenfield, MA
+2027-06-18 19:00 EDT
+matched: Big Thief">Big Thief @ Green River Music Festival</a></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">21</div><div class="chips"><a class="chip chip-head" href="#show-1813615200-noah-kahan-fenway-park" title="Noah Kahan @ Fenway Park
+Fenway Park
+Boston, MA
+2027-06-21 18:00 EDT
+matched: Noah Kahan">Noah Kahan @ Fenway Park</a></div></td><td class="day has-shows"><div class="dom">22</div><div class="chips"><a class="chip chip-head" href="#show-1813701600-noah-kahan-fenway-park" title="Noah Kahan @ Fenway Park
+Fenway Park
+Boston, MA
+2027-06-22 18:00 EDT
+matched: Noah Kahan">Noah Kahan @ Fenway Park</a></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-07">
+  <h2>July 2027</h2>
+  <table class="cal" aria-label="July 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">7</div><div class="chips"><a class="chip chip-head" href="#show-1815001200-earth-tongue-middle-east-upstairs" title="Earth Tongue @ Middle East - Upstairs
+Middle East - Upstairs
+Cambridge, MA
+2027-07-07 19:00 EDT
+matched: Earth Tongue">Earth Tongue @ Middle East - Upstairs</a><a class="chip chip-head" href="#show-1815001200-earth-tongue-the-middle-east" title="Earth Tongue @ The Middle East
+The Middle East
+Cambridge, MA
+2027-07-07 19:00 EDT
+matched: Earth Tongue">Earth Tongue @ The Middle East</a></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td></tr><tr><td class="day has-shows"><div class="dom">11</div><div class="chips"><a class="chip chip-head" href="#show-1815344100-311-xfinity-center" title="311 @ Xfinity Center
+Xfinity Center
+Mansfield, MA
+2027-07-11 18:15 EDT
+matched: 311">311 @ Xfinity Center</a></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day"><div class="dom">17</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">27</div><div class="chips"><a class="chip chip-head" href="#show-1816722000-foo-fighters-fenway-park" title="Foo Fighters @ Fenway Park
+Fenway Park
+Boston, MA
+2027-07-27 17:00 EDT
+matched: Foo Fighters">Foo Fighters @ Fenway Park</a></div></td><td class="day has-shows"><div class="dom">28</div><div class="chips"><a class="chip chip-head" href="#show-1816817400-jason-isbell-and-the-400-unit-roadrunner" title="Jason Isbell and the 400 Unit @ Roadrunner
+Roadrunner
+Boston, MA
+2027-07-28 19:30 EDT
+matched: Jason Isbell and the 400 Unit">Jason Isbell and the 400 Unit @ Roadrunner</a></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td><td class="day"><div class="dom">31</div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-08">
+  <h2>August 2027</h2>
+  <table class="cal" aria-label="August 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">7</div><div class="chips"><a class="chip chip-head" href="#show-1817679600-all-time-low-leader-bank-pavilion" title="All Time Low @ Leader Bank Pavilion
+Leader Bank Pavilion
+Boston, MA
+2027-08-07 19:00 EDT
+matched: All Time Low">All Time Low @ Leader Bank Pavilion</a></div></td></tr><tr><td class="day has-shows"><div class="dom">8</div><div class="chips"><a class="chip chip-head" href="#show-1817766000-all-time-low-leader-bank-pavilion" title="All Time Low @ Leader Bank Pavilion
+Leader Bank Pavilion
+Boston, MA
+2027-08-08 19:00 EDT
+matched: All Time Low">All Time Low @ Leader Bank Pavilion</a></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day"><div class="dom">17</div><div class="chips"></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td><td class="day"><div class="dom">31</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-09">
+  <h2>September 2027</h2>
+  <table class="cal" aria-label="September 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">5</div><div class="chips"></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">12</div><div class="chips"></div></td><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">14</div><div class="chips"><a class="chip chip-head" href="#show-1820894400-u2-gillette-stadium" title="U2 @ Gillette Stadium
+Gillette Stadium
+Foxborough, MA
+2027-09-14 00:00 EDT
+matched: U2">U2 @ Gillette Stadium</a><a class="chip chip-head" href="#show-1820964600-stephen-wilson-jr-gillette-stadium" title="Stephen Wilson Jr. @ Gillette Stadium
+Gillette Stadium
+Foxborough, MA
+2027-09-14 19:30 EDT
+matched: Stephen Wilson Jr.">Stephen Wilson Jr. @ Gillette Stadium</a></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">17</div><div class="chips"><a class="chip chip-head" href="#show-1821223800-stephen-wilson-jr-gillette-stadium" title="Stephen Wilson Jr. @ Gillette Stadium
+Gillette Stadium
+Foxborough, MA
+2027-09-17 19:30 EDT
+matched: Stephen Wilson Jr.">Stephen Wilson Jr. @ Gillette Stadium</a></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="month" id="m-2027-10">
+  <h2>October 2027</h2>
+  <table class="cal" aria-label="October 2027">
+    <thead><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">14</div><div class="chips"><a class="chip chip-head" href="#show-1823556600-kings-of-leon-xfinity-center" title="Kings of Leon @ Xfinity Center
+Xfinity Center
+Mansfield, MA
+2027-10-14 19:30 EDT
+matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">17</div><div class="chips"></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day"><div class="dom">19</div><div class="chips"></div></td><td class="day"><div class="dom">20</div><div class="chips"></div></td><td class="day"><div class="dom">21</div><div class="chips"></div></td><td class="day"><div class="dom">22</div><div class="chips"></div></td><td class="day"><div class="dom">23</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">24</div><div class="chips"></div></td><td class="day"><div class="dom">25</div><div class="chips"></div></td><td class="day"><div class="dom">26</div><div class="chips"></div></td><td class="day"><div class="dom">27</div><div class="chips"></div></td><td class="day"><div class="dom">28</div><div class="chips"></div></td><td class="day"><div class="dom">29</div><div class="chips"></div></td><td class="day"><div class="dom">30</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">31</div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+  <h2 class="list-head" id="all-shows">All shows</h2>
+  <section class="list">
+    
+<article class="show headliner" id="show-1797210000-an-evening-with-lord-huron">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2026-12-13</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43353308-lord-huron-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">An Evening with Lord Huron</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1797483600-carissa-johnson-sally-o-brien-s">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2026-12-17</span>
+    <span class="time">00:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43470986-linneas-garden-at-sally-obriens?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Carissa Johnson @ Sally O&#x27;Brien&#x27;s</a></h3>
+    <p class="meta">Sally O&#x27;Brien&#x27;s</p>
+    <p class="meta">Somerville, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1797728400-american-football-palladium">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2026-12-19</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43251735-american-football-at-palladium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">American Football @ Palladium</a></h3>
+    <p class="meta">Palladium</p>
+    <p class="meta">Worcester, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1798588800-fantastic-cat-iron-horse-music-hall">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2026-12-29</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43518155-fantastic-cat-at-iron-horse-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Fantastic Cat @ Iron Horse Music Hall</a></h3>
+    <p class="meta">Iron Horse Music Hall</p>
+    <p class="meta">Northampton, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1798675200-fantastic-cat-iron-horse-music-hall">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2026-12-30</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43529556-fantastic-cat-at-iron-horse-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Fantastic Cat @ Iron Horse Music Hall</a></h3>
+    <p class="meta">Iron Horse Music Hall</p>
+    <p class="meta">Northampton, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1798677000-deer-tick-city-winery-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2026-12-30</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43529558-deer-tick-at-city-winery-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Deer Tick @ City Winery - Boston</a></h3>
+    <p class="meta">City Winery - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1798761600-tauk-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2026-12-31</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43342581-tauk-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">TAUK @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1798769700-deer-tick-city-winery-boston">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2026-12-31</span>
+    <span class="time">21:15 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43529589-deer-tick-at-city-winery-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Deer Tick @ City Winery - Boston</a></h3>
+    <p class="meta">City Winery - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1799298000-kiwi-jr-deep-cuts">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-01-07</span>
+    <span class="time">00:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43354742-kiwi-jr-at-deep-cuts?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Kiwi Jr. @ Deep Cuts</a></h3>
+    <p class="meta">Deep Cuts</p>
+    <p class="meta">Medford, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1800061200-jess-williamson-the-sinclair">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-01-15</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43453439-jess-williamson-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Jess Williamson @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1800061200-rage-against-the-machine-the-cabot">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-01-15</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43529796-rage-against-the-machine-at-cabot?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Rage Against The Machine @ The Cabot</a></h3>
+    <p class="meta">The Cabot</p>
+    <p class="meta">Beverly, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1800234000-macy-todd-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-01-17</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43381342-stella-lefty-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Macy Todd @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1800750600-the-smithereens-city-winery-boston">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-01-23</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43529957-smithereens-at-city-winery-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Smithereens @ City Winery - Boston</a></h3>
+    <p class="meta">City Winery - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1800750600-titus-andronicus-f-te-music-hall">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-01-23</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43452012-thursday-at-fete-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Titus Andronicus @ Fête Music Hall</a></h3>
+    <p class="meta">Fête Music Hall</p>
+    <p class="meta">Providence, RI</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1801717200-wednesday-roadrunner">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-02-04</span>
+    <span class="time">00:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/festivals/3703316-something-in-the-way/id/43431886-something-in-the-way-2027?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Wednesday @ Roadrunner</a></h3>
+    <p class="meta">Roadrunner</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802044800-the-lemonheads-greenwich-odeum">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-02-07</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43420665-lemonheads-at-greenwich-odeum?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Lemonheads @ Greenwich Odeum</a></h3>
+    <p class="meta">Greenwich Odeum</p>
+    <p class="meta">East Greenwich, RI</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802219400-ani-difranco-groton-hill-music-center">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-02-09</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43507478-ani-difranco-at-groton-hill-music-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ani DiFranco @ Groton Hill Music Center</a></h3>
+    <p class="meta">Groton Hill Music Center</p>
+    <p class="meta">Groton, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802221200-brown-horse-the-rockwell">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-02-09</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43515545-brown-horse-at-rockwell?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Brown Horse @ The Rockwell</a></h3>
+    <p class="meta">The Rockwell</p>
+    <p class="meta">Somerville, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802305800-ani-difranco-groton-hill-music-center">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-02-10</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43507482-ani-difranco-at-groton-hill-music-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ani DiFranco @ Groton Hill Music Center</a></h3>
+    <p class="meta">Groton Hill Music Center</p>
+    <p class="meta">Groton, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802305800-the-lemonheads-brighton-music-hall">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-02-10</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43417088-lemonheads-at-brighton-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Lemonheads @ Brighton Music Hall</a></h3>
+    <p class="meta">Brighton Music Hall</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802309400-cloud-nothings-the-sinclair">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-02-10</span>
+    <span class="time">20:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43498973-cloud-nothings-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Cloud Nothings @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802556000-goldfinger-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-02-13</span>
+    <span class="time">17:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43549940-goldfinger-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Goldfinger @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802563200-lucinda-williams-academy-of-music-theatre">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-02-13</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43511959-lucinda-williams-at-academy-of-music-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Lucinda Williams @ Academy of Music Theatre</a></h3>
+    <p class="meta">Academy of Music Theatre</p>
+    <p class="meta">Northampton, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802565000-lucinda-williams-the-academy-of-music-theatre">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-02-13</span>
+    <span class="time">19:30 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43511959-lucinda-williams-at-academy-of-music-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Lucinda Williams @ The Academy of Music Theatre</a></h3>
+    <p class="meta">The Academy of Music Theatre</p>
+    <p class="meta">Northampton, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1802736000-snail-mail-the-sinclair">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-02-15</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43547624-snail-mail-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Snail Mail @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1803168000-dan-reeder-center-for-arts-at-the-armory">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-02-20</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43311423-dan-reeder-at-center-for-arts-at-the-armory?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dan Reeder @ Center for Arts at the Armory</a></h3>
+    <p class="meta">Center for Arts at the Armory</p>
+    <p class="meta">Somerville, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1803776400-guster-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-02-27</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43516835-guster-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Guster @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1803949200-gracie-abrams-td-garden">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-03-01</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43244294-gracie-abrams-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Gracie Abrams @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1804035600-gracie-abrams-td-garden">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-03-02</span>
+    <span class="time">20:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43243511-gracie-abrams-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Gracie Abrams @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1804291200-greta-van-fleet-td-garden">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-03-05</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43447165-greta-van-fleet-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Greta Van Fleet @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1804723200-dropkick-murphys-massmutual-center">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-03-10</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43438544-dropkick-murphys-at-massmutual-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ MassMutual Center</a></h3>
+    <p class="meta">MassMutual Center</p>
+    <p class="meta">Springfield, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1804896000-dropkick-murphys-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-03-12</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43460917-dropkick-murphys-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1804982400-dinosaur-jr-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-03-13</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43389168-dinosaur-jr-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dinosaur Jr. @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1804982400-dropkick-murphys-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-03-13</span>
+    <span class="time">19:00 EST</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43460919-dropkick-murphys-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805054400-brian-fallon-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-03-14</span>
+    <span class="time">16:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43460920-dropkick-murphys-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Brian Fallon @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805083200-hurray-for-the-riff-raff-paradise-rock-club">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-03-15</span>
+    <span class="time">00:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43559225-hurray-for-the-riff-raff-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Hurray for the Riff Raff @ Paradise Rock Club</a></h3>
+    <p class="meta">Paradise Rock Club</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805256000-the-sophs-royale-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-03-17</span>
+    <span class="time">00:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43517716-sophs-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Sophs @ Royale Boston</a></h3>
+    <p class="meta">Royale Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805317200-dropkick-murphys-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-03-17</span>
+    <span class="time">17:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43460924-dropkick-murphys-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Dropkick Murphys @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805320800-gang-of-youths-royale-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-03-17</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43513730-gang-of-youths-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Gang of Youths @ Royale Boston</a></h3>
+    <p class="meta">Royale Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805410800-blondshell-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-03-18</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43220932-blondshell-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Blondshell @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805688000-superchunk-the-drake">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-03-22</span>
+    <span class="time">00:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43522390-superchunk-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Superchunk @ The Drake</a></h3>
+    <p class="meta">The Drake</p>
+    <p class="meta">Amherst, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805760000-superchunk-the-drake">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-03-22</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43522390-superchunk-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Superchunk @ The Drake</a></h3>
+    <p class="meta">The Drake</p>
+    <p class="meta">Amherst, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1805760000-tanner-york-the-drake">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-03-22</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43522390-superchunk-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Tanner York @ The Drake</a></h3>
+    <p class="meta">The Drake</p>
+    <p class="meta">Amherst, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806105600-collective-soul-bally-s-event-center">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-03-26</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43039976-collective-soul-at-ballys-event-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Collective Soul @ Bally&#x27;s Event Center</a></h3>
+    <p class="meta">Bally&#x27;s Event Center</p>
+    <p class="meta">Lincoln, RI</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806105600-sprints-roadrunner">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-03-26</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43476379-lambrini-girls-at-roadrunner?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">SPRINTS @ Roadrunner</a></h3>
+    <p class="meta">Roadrunner</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806537600-calvin-harris-td-garden">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-03-31</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43474223-calvin-harris-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Calvin Harris @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806552000-teenage-fanclub-the-drake">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-01</span>
+    <span class="time">00:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43558120-teenage-fanclub-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Teenage Fanclub @ The Drake</a></h3>
+    <p class="meta">The Drake</p>
+    <p class="meta">Amherst, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806624000-calvin-harris-td-garden">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-01</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43462908-calvin-harris-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Calvin Harris @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806624000-teenage-fanclub-the-drake">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-01</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43558120-teenage-fanclub-at-drake?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Teenage Fanclub @ The Drake</a></h3>
+    <p class="meta">The Drake</p>
+    <p class="meta">Amherst, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806703200-bodega-royale-boston">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-02</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43508794-royal-blood-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">BODEGA @ Royale Boston</a></h3>
+    <p class="meta">Royale Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806706800-teenage-fanclub-the-sinclair">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-02</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43522469-teenage-fanclub-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Teenage Fanclub @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806775200-the-ocean-blue-providence-performing-arts-center">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-04-03</span>
+    <span class="time">14:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43570619-ocean-blue-at-providence-performing-arts-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Ocean Blue @ Providence Performing Arts Center</a></h3>
+    <p class="meta">Providence Performing Arts Center</p>
+    <p class="meta">Providence, RI</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806883200-calvin-harris-td-garden">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-04-04</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43477705-calvin-harris-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Calvin Harris @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1806969600-todd-rundgren-wilbur-theatre">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-04-05</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43510601-todd-rundgren-at-wilbur-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Todd Rundgren @ Wilbur Theatre</a></h3>
+    <p class="meta">Wilbur Theatre</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807135200-rat-boy-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-07</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43428984-interrupters-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Rat Boy @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807135200-the-interrupters-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-07</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43428984-interrupters-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Interrupters @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807142400-death-cab-for-cutie-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-07</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43421089-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Death Cab for Cutie @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807142400-swapmeet-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-07</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43421089-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">SwapMeet @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807228800-death-cab-for-cutie-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-08</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43421090-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Death Cab for Cutie @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807228800-swapmeet-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-08</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43421090-death-cab-for-cutie-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">SwapMeet @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807311600-blackwater-holylight-paradise-rock-club">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-09</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">blackwater holylight @ Paradise Rock Club</a></h3>
+    <p class="meta">Paradise Rock Club</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807311600-elder-paradise-rock-club">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-09</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elder @ Paradise Rock Club</a></h3>
+    <p class="meta">Paradise Rock Club</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807315200-blackwater-holylight-paradise-rock-club">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-09</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">blackwater holylight @ Paradise Rock Club</a></h3>
+    <p class="meta">Paradise Rock Club</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807315200-elder-paradise-rock-club">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-09</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43212424-elder-at-paradise-rock-club?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elder @ Paradise Rock Club</a></h3>
+    <p class="meta">Paradise Rock Club</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807570800-ash-brighton-music-hall">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-04-12</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43523290-ash-at-brighton-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ash @ Brighton Music Hall</a></h3>
+    <p class="meta">Brighton Music Hall</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807574400-ash-brighton-music-hall">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-04-12</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43523290-ash-at-brighton-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ash @ Brighton Music Hall</a></h3>
+    <p class="meta">Brighton Music Hall</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1807830000-diiv-the-sinclair">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-15</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43489436-diiv-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">DIIV @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808006400-ty-segall-f-te-music-hall">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-04-17</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43519353-ty-segall-at-fete-music-hall?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ty Segall @ Fête Music Hall</a></h3>
+    <p class="meta">Fête Music Hall</p>
+    <p class="meta">Providence, RI</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808265600-sam-fender-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-04-20</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43514844-sam-fender-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Sam Fender @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808352000-sam-fender-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-21</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43534642-sam-fender-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Sam Fender @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808438400-westside-cowboy-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-04-22</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43454424-fontaines-dc-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Westside Cowboy @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808524800-westside-cowboy-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-04-23</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43447521-fontaines-dc-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Westside Cowboy @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808609400-steve-hackett-berklee-performance-center">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-04-24</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43466801-steve-hackett-at-berklee-performance-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Steve Hackett @ Berklee Performance Center</a></h3>
+    <p class="meta">Berklee Performance Center</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808780400-temples-the-sinclair">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-04-26</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43560615-temples-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Temples @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808784000-temples-the-sinclair">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-04-26</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43560615-temples-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Temples @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808870400-the-cult-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-04-27</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43440419-a-perfect-circle-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Cult @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808953200-the-lathums-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-28</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43472648-wombats-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Lathums @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1808953200-the-wombats-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-04-28</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43472648-wombats-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Wombats @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809216000-crowded-house-shubert-theatre-boch-center">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-05-01</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43560627-crowded-house-at-shubert-theatre-boch-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Crowded House @ Shubert Theatre, Boch Center</a></h3>
+    <p class="meta">Shubert Theatre, Boch Center</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809298800-elbow-royale-boston">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-05-02</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43551451-elbow-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elbow @ Royale Boston</a></h3>
+    <p class="meta">Royale Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809302400-elbow-royale-boston">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-05-02</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43551451-elbow-at-royale-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Elbow @ Royale Boston</a></h3>
+    <p class="meta">Royale Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809388800-angine-de-poitrine-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-05-03</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43477642-angine-de-poitrine-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Angine de Poitrine @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809473400-nick-cave-shubert-theatre-boch-center">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-05-04</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43504014-nick-cave-at-shubert-theatre-boch-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Nick Cave @ Shubert Theatre, Boch Center</a></h3>
+    <p class="meta">Shubert Theatre, Boch Center</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809559800-nick-cave-shubert-theatre-boch-center">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-05-05</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43503865-nick-cave-at-shubert-theatre-boch-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Nick Cave @ Shubert Theatre, Boch Center</a></h3>
+    <p class="meta">Shubert Theatre, Boch Center</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809648000-trixie-mattel-big-night-live">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-05-06</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43561279-trixie-mattel-at-big-night-live?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Trixie Mattel @ Big Night Live</a></h3>
+    <p class="meta">Big Night Live</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1809820800-getdown-services-the-sinclair">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-05-08</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43507104-antony-szmierek-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Getdown Services @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1810162800-ron-gallo-the-sinclair">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-05-12</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43526389-ron-gallo-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ron Gallo @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1810166400-ron-gallo-the-sinclair">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-05-12</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43526389-ron-gallo-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Ron Gallo @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1810247400-frank-turner-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-05-13</span>
+    <span class="time">18:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43486614-frank-turner-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Frank Turner @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1810333800-frank-turner-house-of-blues-boston">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-05-14</span>
+    <span class="time">18:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43486620-frank-turner-at-house-of-blues-boston?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Frank Turner @ House of Blues - Boston</a></h3>
+    <p class="meta">House of Blues - Boston</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1810339200-clap-your-hands-say-yeah-the-sinclair">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-05-14</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43476942-clap-your-hands-say-yeah-at-sinclair?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Clap Your Hands Say Yeah @ The Sinclair</a></h3>
+    <p class="meta">The Sinclair</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1810769400-carly-rae-jepsen-mgm-music-hall-at-fenway">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-05-19</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43445501-carly-rae-jepsen-at-mgm-music-hall-at-fenway?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Carly Rae Jepsen @ MGM Music Hall at Fenway</a></h3>
+    <p class="meta">MGM Music Hall at Fenway</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811030400-the-airborne-toxic-event-orpheum-theatre">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-05-22</span>
+    <span class="time">20:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43227031-airborne-toxic-event-at-orpheum-theatre?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Airborne Toxic Event @ Orpheum Theatre</a></h3>
+    <p class="meta">Orpheum Theatre</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811197800-pixies-td-garden">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-05-24</span>
+    <span class="time">18:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43477619-queens-of-the-stone-age-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Pixies @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811197800-queens-of-the-stone-age-td-garden">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-05-24</span>
+    <span class="time">18:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43477619-queens-of-the-stone-age-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Queens of the Stone Age @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811197800-wheelchair-sports-camp-td-garden">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-05-24</span>
+    <span class="time">18:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43477619-queens-of-the-stone-age-at-td-garden?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Wheelchair Sports Camp @ TD Garden</a></h3>
+    <p class="meta">TD Garden</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811628000-noah-kahan-fenway-park">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-05-29</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43491150-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811714400-noah-kahan-fenway-park">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-05-30</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43491151-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811887200-noah-kahan-fenway-park">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-06-01</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43491152-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1811973600-noah-kahan-fenway-park">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-06-02</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43491153-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1813291200-death-cab-for-cutie-franklin-county-fairgrounds">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-06-18</span>
+    <span class="time">00:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/festivals/54251-green-river/id/43522189-green-river-festival-2027?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Death Cab for Cutie @ Franklin County Fairgrounds</a></h3>
+    <p class="meta">Franklin County Fairgrounds</p>
+    <p class="meta">Greenfield, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1813359600-big-thief-green-river-music-festival">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-06-18</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43521796-big-thief-at-green-river-music-festival?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Big Thief @ Green River Music Festival</a></h3>
+    <p class="meta">Green River Music Festival</p>
+    <p class="meta">Greenfield, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1813615200-noah-kahan-fenway-park">
+  <div class="when">
+    <span class="dow">Monday</span>
+    <span class="date">2027-06-21</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43509851-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1813701600-noah-kahan-fenway-park">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-06-22</span>
+    <span class="time">18:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43509857-noah-kahan-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Noah Kahan @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1815001200-earth-tongue-middle-east-upstairs">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-07-07</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43511028-earth-tongue-at-middle-east-upstairs?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Earth Tongue @ Middle East - Upstairs</a></h3>
+    <p class="meta">Middle East - Upstairs</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1815001200-earth-tongue-the-middle-east">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-07-07</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43511028-earth-tongue-at-middle-east?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Earth Tongue @ The Middle East</a></h3>
+    <p class="meta">The Middle East</p>
+    <p class="meta">Cambridge, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1815344100-311-xfinity-center">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-07-11</span>
+    <span class="time">18:15 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43559416-311-at-xfinity-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">311 @ Xfinity Center</a></h3>
+    <p class="meta">Xfinity Center</p>
+    <p class="meta">Mansfield, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1816722000-foo-fighters-fenway-park">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-07-27</span>
+    <span class="time">17:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43550162-foo-fighters-at-fenway-park?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Foo Fighters @ Fenway Park</a></h3>
+    <p class="meta">Fenway Park</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1816817400-jason-isbell-and-the-400-unit-roadrunner">
+  <div class="when">
+    <span class="dow">Wednesday</span>
+    <span class="date">2027-07-28</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43524311-jason-isbell-and-the-400-unit-at-roadrunner?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Jason Isbell and the 400 Unit @ Roadrunner</a></h3>
+    <p class="meta">Roadrunner</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1817679600-all-time-low-leader-bank-pavilion">
+  <div class="when">
+    <span class="dow">Saturday</span>
+    <span class="date">2027-08-07</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43556897-all-time-low-at-leader-bank-pavilion?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">All Time Low @ Leader Bank Pavilion</a></h3>
+    <p class="meta">Leader Bank Pavilion</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1817766000-all-time-low-leader-bank-pavilion">
+  <div class="when">
+    <span class="dow">Sunday</span>
+    <span class="date">2027-08-08</span>
+    <span class="time">19:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43563975-all-time-low-at-leader-bank-pavilion?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">All Time Low @ Leader Bank Pavilion</a></h3>
+    <p class="meta">Leader Bank Pavilion</p>
+    <p class="meta">Boston, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1820894400-u2-gillette-stadium">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-09-14</span>
+    <span class="time">00:00 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43554759-u2-at-gillette-stadium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">U2 @ Gillette Stadium</a></h3>
+    <p class="meta">Gillette Stadium</p>
+    <p class="meta">Foxborough, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1820964600-stephen-wilson-jr-gillette-stadium">
+  <div class="when">
+    <span class="dow">Tuesday</span>
+    <span class="date">2027-09-14</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43538672-stephen-wilson-jr-at-gillette-stadium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Stephen Wilson Jr. @ Gillette Stadium</a></h3>
+    <p class="meta">Gillette Stadium</p>
+    <p class="meta">Foxborough, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1821223800-stephen-wilson-jr-gillette-stadium">
+  <div class="when">
+    <span class="dow">Friday</span>
+    <span class="date">2027-09-17</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43563060-stephen-wilson-jr-at-gillette-stadium?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Stephen Wilson Jr. @ Gillette Stadium</a></h3>
+    <p class="meta">Gillette Stadium</p>
+    <p class="meta">Foxborough, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+<article class="show headliner" id="show-1823556600-kings-of-leon-xfinity-center">
+  <div class="when">
+    <span class="dow">Thursday</span>
+    <span class="date">2027-10-14</span>
+    <span class="time">19:30 EDT</span>
+  </div>
+  <div class="body">
+    <h3><a href="https://www.songkick.com/concerts/43504049-kings-of-leon-at-xfinity-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Kings of Leon @ Xfinity Center</a></h3>
+    <p class="meta">Xfinity Center</p>
+    <p class="meta">Mansfield, MA</p>
+    
+  </div>
+  <div class="badge">on playlist</div>
+</article>
+
+  </section>
+
+  <p class="foot">Generated 2026-12-14 02:05 UTC · source upcoming shows state</p>
+</main>
+</body>
+</html>
