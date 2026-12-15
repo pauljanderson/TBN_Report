@@ -434,15 +434,18 @@ def main(argv=None) -> int:
     print(f"{len(fills)} fills -> {len(trips)} round trips, total {usd(total)} after fees; "
           f"open: {', '.join(f'{s} {sum(q for q, _, _ in l):+d}' for s, l in still.items()) or 'none'}")
     print(f"report: {out}")
-    if a.push:
-        push_page(out)
+    if a.push and push_page(out):
+        sys.path.insert(0, str(REPO / "tools"))
+        from pages_live_check import wait_live
+        if not wait_live([out.resolve().relative_to(REPO.resolve()).as_posix()]):
+            return 3   # pushed, but GitHub Pages never served it (alert already sent)
     if not a.no_open:
         webbrowser.open(out.resolve().as_uri())
     return 0
 
 
-def push_page(path: Path) -> None:
-    """Commit only this page and push it to origin/main (GitHub Pages deploys from main)."""
+def push_page(path: Path) -> bool:
+    """Commit only this page and push it to origin/main (GitHub Pages deploys from main). True if pushed."""
     rel = path.resolve().relative_to(REPO.resolve()).as_posix()
     def git(*args):
         r = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
@@ -452,11 +455,12 @@ def push_page(path: Path) -> None:
     git("add", "--", rel)
     if not git("status", "--porcelain", "--", rel).strip():
         print("page unchanged; not committing")
-        return
+        return False
     git("commit", "-m", f"Update NOISE results page ({datetime.now(ET):%Y-%m-%d %H:%M} ET)", "--", rel)
     branch = git("rev-parse", "--abbrev-ref", "HEAD").strip()
     git("push", "origin", "main" if branch == "main" else "HEAD:main")
     print(f"Pushed. Page (live in ~1-2 min): {PAGES_URL}")
+    return True
 
 
 if __name__ == "__main__":

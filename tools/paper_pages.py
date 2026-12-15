@@ -380,7 +380,7 @@ def build(out: Path = OUT) -> list[Path]:
     return written
 
 
-def push(folder: Path) -> None:
+def push(folder: Path) -> bool:
     rel = folder.resolve().relative_to(REPO.resolve()).as_posix()
 
     def git(*args):
@@ -391,11 +391,12 @@ def push(folder: Path) -> None:
     git("add", "--", rel)
     if not git("status", "--porcelain", "--", rel).strip():
         print("paper pages unchanged; not committing")
-        return
+        return False
     git("commit", "-m", f"Update paper trading pages ({datetime.now(ET):%Y-%m-%d %H:%M} ET)", "--", rel)
     branch = git("rev-parse", "--abbrev-ref", "HEAD").strip()
     git("push", "origin", "main" if branch == "main" else "HEAD:main")
     print(f"Pushed. Pages (live in ~1-2 min): {URL}")
+    return True
 
 
 def main(argv=None) -> int:
@@ -410,7 +411,12 @@ def main(argv=None) -> int:
         if out.resolve() != OUT.resolve():
             print("--push only publishes docs/paper/")
             return 2
-        push(out)
+        if push(out):
+            sys.path.insert(0, str(REPO / "tools"))
+            from pages_live_check import wait_live
+            rel = (out / "index.html").resolve().relative_to(REPO.resolve()).as_posix()
+            if not wait_live([rel]):
+                return 3   # pushed, but GitHub Pages never served it (alert already sent)
     return 0
 
 

@@ -621,6 +621,28 @@ def git_push_docs(repo_root: Path, docs_dir: Path, message: str) -> None:
     push_origin_main(repo_root, branch)
 
 
+def verify_pages_live(repo_root: Path, before: str, limit: int = 4) -> bool:
+    """Confirm GitHub Pages serves what we just pushed; ntfy-alert if not (2026-12-15: a push
+    succeeded but deploy-pages failed, leaving the site stale silently). Warn-only: never fails
+    DailyRun. Checks up to `limit` HTML pages this push changed (docs/index.html if unknown)."""
+    pages: list[str] = []
+    if before:
+        diff = _git(["diff", "--name-only", f"{before}..HEAD", "--", "docs"], repo_root)
+        if diff.returncode == 0:
+            pages = [f for f in (diff.stdout or "").split() if f.endswith(".html")][:limit]
+        if not pages:
+            print("[pages] No HTML changed in this push; skipping live check.")
+            return True
+    pages = pages or ["docs/index.html"]
+    sys.path.insert(0, str(repo_root / "tools"))
+    try:
+        from pages_live_check import wait_live
+        return wait_live(pages)
+    except Exception as e:  # the check must never break publishing
+        print(f"[pages] WARNING: live-page check could not run: {e}")
+        return False
+
+
 def main() -> int:
     p = argparse.ArgumentParser(
         description="Publish Latest HTML reports to docs/ for GitHub Pages"
@@ -778,7 +800,9 @@ def main() -> int:
         from datetime import datetime
 
         msg = args.message or f"Update reports {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+        before = _git_out(["rev-parse", "origin/main"], ROOT) if _git(["rev-parse", "origin/main"], ROOT).returncode == 0 else ""
         git_push_docs(ROOT, docs_dir, msg)
+        verify_pages_live(ROOT, before)
 
     print("[pages] Live URLs:")
     print("[pages]   Scanner:      https://pauljanderson.github.io/TBN_Report/")
