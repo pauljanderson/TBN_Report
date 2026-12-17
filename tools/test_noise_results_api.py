@@ -60,6 +60,44 @@ def test_page_says_api_source():
     assert "99990000" not in page                        # never an account number on a public page
 
 
+BENCH = {"QQQ": [(date(2026, 12, 4), 600.0, 606.0), (date(2026, 12, 7), 606.0, 594.0), (date(2026, 12, 8), 594.0, 612.0)],
+         "SPY": [(date(2026, 12, 4), 680.0, 680.0), (date(2026, 12, 7), 680.0, 673.2), (date(2026, 12, 8), 673.2, 686.8)]}
+
+
+def test_bench_pnl_from_first_open():
+    p = sr.bench_pnl(BENCH["QQQ"])
+    assert round(p[date(2026, 12, 4)], 2) == 100.0          # $10k at the 600 open, 606 close = +1%
+    assert round(p[date(2026, 12, 8)], 2) == 200.0
+    assert sr.max_drawdown([0, 100, -100, 50]) == -200
+
+
+def test_page_compares_with_buy_and_hold():
+    fills = sr.api_rows_to_fills(ROWS, date(2026, 11, 19))
+    trips, still = sr.match(fills)
+    page = sr.report(trips, still, fills, "Schwab API", date(2026, 11, 19), BENCH, "test prices")
+    assert "NOISE vs buying and holding QQQ or SPY" in page
+    assert "QQQ buy &amp; hold" in page and "SPY buy &amp; hold" in page
+    noise = sum(t.pnl for t in trips)
+    word = "ahead of" if noise >= 200 else "behind"
+    assert f"{word} QQQ by" in page, page[:3000]
+    assert page.count("<polyline") == 3                      # NOISE + 2 benchmarks on the cumulative chart
+
+
+def test_page_without_prices_still_builds():
+    fills = sr.api_rows_to_fills(ROWS, date(2026, 11, 19))
+    trips, still = sr.match(fills)
+    page = sr.report(trips, still, fills, "Schwab API", date(2026, 11, 19), {}, "")
+    assert "Cumulative P&amp;L" in page and "buy &amp; hold" not in page
+
+
+def test_benchmark_failure_never_raises():
+    class Broken:
+        def price_history(self, *a, **k):
+            raise RuntimeError("401")
+    bench, src = sr.load_benchmarks(date(2026, 11, 19), Broken())   # falls back to the repo daily file
+    assert isinstance(bench, dict)
+
+
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

@@ -172,15 +172,80 @@ def match(fills: list[Fill]) -> tuple[list[Trip], dict]:
     return trips, still
 
 
+# --------------------------------------------------------------------------- benchmarks
+BENCH = ("QQQ", "SPY")
+BENCH_CAPITAL = 10_000.0      # NOISE's cap, so both sides put the same money to work
+
+
+def bench_from_schwab(sym: str, since: date, client) -> list[tuple[date, float, float]]:
+    """Daily (date, open, close) from Schwab price history (read-only GET)."""
+    start = int(datetime(since.year, since.month, since.day, tzinfo=ET).timestamp() * 1000) - 86_400_000
+    end = int(datetime.now(timezone.utc).timestamp() * 1000)
+    raw = client.price_history(sym, periodType="year", frequencyType="daily", frequency=1,
+                               startDate=start, endDate=end) or {}
+    rows = [(datetime.fromtimestamp(c["datetime"] / 1000, ET).date(), float(c["open"]), float(c["close"]))
+            for c in raw.get("candles", [])]
+    return sorted(r for r in rows if r[0] >= since)
+
+
+def bench_from_csv(sym: str, since: date) -> list[tuple[date, float, float]]:
+    """Fallback: the repo's daily OHLCV file (may lag a day, or hold today's bar mid-session)."""
+    path = REPO / "data" / "newdata" / "data" / f"{sym}.csv"
+    out = []
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            d = date.fromisoformat(r["Date"][:10])
+            if d >= since:
+                out.append((d, float(r["Open"]), float(r["Close"])))
+    return out
+
+
+def load_benchmarks(since: date, client=None) -> tuple[dict, str]:
+    """{sym: [(date, open, close), ...]} from inception on, and where the prices came from. Never raises: the
+    results page must still publish if prices are unavailable."""
+    out, src = {}, set()
+    for sym in BENCH:
+        rows = []
+        if client is not None:
+            try:
+                rows, how = bench_from_schwab(sym, since, client), "Schwab daily prices"
+            except Exception as e:  # noqa: BLE001
+                print(f"benchmark {sym}: Schwab price history failed ({e}); using local daily file")
+        if not rows:
+            try:
+                rows, how = bench_from_csv(sym, since), "repo daily file"
+            except Exception as e:  # noqa: BLE001
+                print(f"benchmark {sym}: no prices ({e})")
+                continue
+        if rows:
+            out[sym] = rows
+            src.add(how)
+    return out, " + ".join(sorted(src))
+
+
+def bench_pnl(rows: list[tuple[date, float, float]]) -> dict[date, float]:
+    """$ gain of BENCH_CAPITAL bought at the first day's open, valued at each close (price only)."""
+    o0 = rows[0][1]
+    return {d: BENCH_CAPITAL * (c / o0 - 1) for d, _, c in rows}
+
+
+def max_drawdown(curve: list[float]) -> float:
+    peak, dd = 0.0, 0.0
+    for v in curve:
+        peak = max(peak, v)
+        dd = min(dd, v - peak)
+    return dd
+
+
 # --------------------------------------------------------------------------- report
 CSS = """
 .viz-root{color-scheme:light;--surface-1:#ffffff;--surface-2:#f7f7f7;--text-primary:#191919;--text-secondary:#666666;
- --grid:#e7e7e7;--axis:#c2c2c2;--series-1:#257de0;--pos:#257de0;--neg:#ec4647;--border:rgba(11,11,11,.10)}
+ --grid:#e7e7e7;--axis:#c2c2c2;--series-1:#257de0;--series-2:#d9730d;--series-3:#7d7d7d;--pos:#257de0;--neg:#ec4647;--border:rgba(11,11,11,.10)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#191919;
  --surface-2:#222222;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--series-1:#338ced;
- --pos:#338ced;--neg:#eb6263;--border:rgba(255,255,255,.10)}}
+ --series-2:#f0913a;--series-3:#a3a3a3;--pos:#338ced;--neg:#eb6263;--border:rgba(255,255,255,.10)}}
 :root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-1:#191919;--surface-2:#222222;--text-primary:#efefef;
- --text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--series-1:#338ced;--pos:#338ced;--neg:#eb6263;--border:rgba(255,255,255,.10)}
+ --text-secondary:#9c9c9c;--grid:#303030;--axis:#474747;--series-1:#338ced;--series-2:#f0913a;--series-3:#a3a3a3;--pos:#338ced;--neg:#eb6263;--border:rgba(255,255,255,.10)}
 body{margin:0}
 .viz-root{background:var(--surface-1);color:var(--text-primary);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
  padding:24px 32px;min-height:100vh;box-sizing:border-box}
@@ -199,6 +264,7 @@ th,td{padding:4px 10px;text-align:right;border-bottom:1px solid var(--border)} t
 td:first-child,th:first-child,td.l{text-align:left}
 details{margin-top:8px} summary{cursor:pointer;color:var(--text-secondary)}
 .note{color:var(--text-secondary);font-size:12px;max-width:980px}
+.verdict{font-size:15px;max-width:980px;margin:14px 0 0}
 """
 
 JS = """
@@ -254,9 +320,12 @@ def x_labels(days, x, H, B, every):
     return out
 
 
-def cum_chart(days, cum, daily) -> str:
-    W, H, L, R, T, B = 980, 300, 70, 20, 16, 30
-    ticks = nice_ticks(min(cum), max(cum))
+def cum_chart(days, cum, daily, extra: dict | None = None) -> str:
+    """extra: {label: (css colour var, [value per day])} drawn as thinner lines, labelled at their right end."""
+    extra = extra or {}
+    W, H, L, R, T, B = 980, 300, 70, 120 if extra else 20, 16, 30
+    allv = cum + [v for _, vs in extra.values() for v in vs]
+    ticks = nice_ticks(min(allv), max(allv))
     lo, hi = ticks[0], ticks[-1]
     y = lambda v: T + (hi - v) / (hi - lo) * (H - T - B)
     n = len(days)
@@ -264,19 +333,35 @@ def cum_chart(days, cum, daily) -> str:
     p = svg_frame(ticks, y, W, H, L, R, T, B)
     pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(cum))
     p.append(f'<line class="cross" y1="{T}" y2="{H - B}" stroke="var(--axis)" stroke-width="1" style="display:none"/>')
-    p.append(f'<polyline points="{pts}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>')
-    for i, (d, v, dv) in enumerate(zip(days, cum, daily)):
-        p.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="4" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>')
     last = n - 1
-    p.append(f'<text x="{x(last) - 8:.1f}" y="{y(cum[last]) - 10:.1f}" text-anchor="end" style="fill:var(--text-primary);font-size:12px">'
-             f'{usd(cum[last])}</text>')
+    ends = []                                   # (y, label, colour) for the right-hand labels
+    for name, (col, vs) in extra.items():
+        bpts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vs))
+        p.append(f'<polyline points="{bpts}" fill="none" stroke="var({col})" stroke-width="1.6" stroke-linejoin="round"/>')
+        ends.append([y(vs[last]), f"{name.split()[0]} {usd(vs[last])}", col])
+    p.append(f'<polyline points="{pts}" fill="none" stroke="var(--series-1)" stroke-width="2.4" stroke-linejoin="round"/>')
+    for i, (d, v, dv) in enumerate(zip(days, cum, daily)):
+        if dv:
+            p.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="3.5" fill="var(--series-1)" stroke="var(--surface-1)" stroke-width="2"/>')
+    if extra:
+        ends.append([y(cum[last]), f"NOISE {usd(cum[last])}", "--series-1"])
+        ends.sort()
+        for k in range(1, len(ends)):           # keep the end labels 14px apart
+            ends[k][0] = max(ends[k][0], ends[k - 1][0] + 14)
+        for yy, lab, col in ends:
+            p.append(f'<text x="{x(last) + 8:.1f}" y="{yy + 4:.1f}" style="fill:var({col});font-size:12px;font-weight:600">'
+                     f'{html.escape(lab)}</text>')
+    else:
+        p.append(f'<text x="{x(last) - 8:.1f}" y="{y(cum[last]) - 10:.1f}" text-anchor="end" style="fill:var(--text-primary);font-size:12px">'
+                 f'{usd(cum[last])}</text>')
     w = (W - L - R) / n
     for i, (d, v, dv) in enumerate(zip(days, cum, daily)):
-        tip = f"<b>{d:%a %b} {d.day}</b><br>day {usd(dv)}<br>total {usd(v)}"
+        tip = f"<b>{d:%a %b} {d.day}</b><br>NOISE day {usd(dv)}<br>NOISE total {usd(v)}" + "".join(
+            f"<br>{html.escape(name)} {usd(vs[i])}" for name, (_, vs) in extra.items())
         p.append(f'<rect x="{L + i * w:.1f}" y="{T}" width="{w:.1f}" height="{H - T - B}" fill="transparent" '
                  f'data-x="{x(i):.1f}" data-tip="{html.escape(tip)}"/>')
     p += x_labels(days, x, H, B, max(1, n // 10))
-    return (f'<div class="chart" id="cum"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Cumulative NOISE P&L by day">'
+    return (f'<div class="chart" id="cum"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Cumulative NOISE P&L by day, with QQQ and SPY buy and hold">'
             + "".join(p) + '</svg><div class="tip"></div></div>')
 
 
@@ -312,7 +397,8 @@ def daily_chart(days, daily) -> str:
             + "".join(p) + '</svg><div class="tip"></div></div>')
 
 
-def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since: date) -> str:
+def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since: date,
+           bench: dict | None = None, bench_src: str = "") -> str:
     by_day = defaultdict(float)
     for t in trips:
         by_day[t.closed] += t.pnl
@@ -344,9 +430,12 @@ def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since
          f"{fills[-1].day.year} · {html.escape(source)} · generated {datetime.now(ET):%Y-%m-%d %H:%M} ET</p>",
          "<div class='tiles'>" + "".join(f"<div class='tile'><div class='k'>{k}</div><div class='v'>{v}</div></div>" for k, v in tiles)
          + "</div>"]
+    if days and bench:
+        h += bench_section(days, daily, bench, bench_src, since)
     if days:
-        h += ["<h2>Cumulative P&amp;L</h2>", cum_chart(days, cum, daily),
-              "<h2>P&amp;L per day</h2>", daily_chart(days, daily),
+        if not bench:                   # no prices: the plain NOISE-only curve
+            h += ["<h2>Cumulative P&amp;L</h2>", cum_chart(days, cum, daily)]
+        h += ["<h2>P&amp;L per day</h2>", daily_chart(days, daily),
               "<p class='note'>Each trade counts on the day it closed. Blue = gain, red = loss.</p>"]
     over = [t for t in trips if t.opened != t.closed]
     if over:
@@ -383,6 +472,50 @@ def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since
     return "\n".join(h)
 
 
+def bench_section(days, daily, bench, bench_src, since) -> list[str]:
+    """Cumulative NOISE vs QQQ / SPY buy & hold on every trading day since inception."""
+    pnl = {s: bench_pnl(r) for s, r in bench.items()}
+    axis = sorted(set(days) | {d for m in pnl.values() for d in m})
+    by_day = dict(zip(days, daily))
+    ddaily = [by_day.get(d, 0.0) for d in axis]
+    dcum, run = [], 0.0
+    for v in ddaily:
+        run += v
+        dcum.append(run)
+    extra = {}
+    for s, col in zip(BENCH, ("--series-2", "--series-3")):
+        if s in pnl:
+            vals, last = [], 0.0
+            for d in axis:                      # carry the last close over a day the file lacks
+                last = pnl[s].get(d, last)
+                vals.append(last)
+            extra[f"{s} buy & hold"] = (col, vals)
+    noise_tot = dcum[-1]
+    rows = [("NOISE (traded)", noise_tot, max_drawdown(dcum), dcum)]
+    rows += [(k, v[1][-1], max_drawdown(v[1]), v[1]) for k, v in extra.items()]
+    cmp = []
+    for k, vs in extra.items():
+        diff = noise_tot - vs[1][-1]
+        cmp.append(f"{'ahead of' if diff >= 0 else 'behind'} {k.split()[0]} by {usd(abs(diff), sign=False)}")
+    first = bench[next(iter(bench))][0][0]
+    alt = []                                    # the same buy, but at the first day's close (sensitivity)
+    for sym, r in bench.items():
+        o0, c0, cl = r[0][1], r[0][2], r[-1][2]
+        alt.append(f"{sym} {usd(BENCH_CAPITAL * (cl / c0 - 1))} (that day it went {(c0 / o0 - 1) * 100:+.1f}%)")
+    verdict = (f"<p class='verdict'>Since {since:%b} {since.day}, NOISE has made <b>{usd(noise_tot)}</b> on its $10,000. "
+               f"That puts it <b>{' and '.join(cmp)}</b> on the same $10,000 just bought and held.</p>")
+    tbl = ("<table><tr><th>Same $10,000 since " + f"{first:%b} {first.day}" + "</th><th>Gain</th><th>Return</th>"
+           "<th>Worst drop from a high</th></tr>"
+           + "".join(f"<tr><td>{html.escape(k)}</td><td>{usd(t)}</td><td>{t / BENCH_CAPITAL * 100:+.2f}%</td><td>{usd(dd)}</td></tr>"
+                     for k, t, dd, _ in rows) + "</table>")
+    return ["<h2>NOISE vs buying and holding QQQ or SPY</h2>", verdict, cum_chart(axis, dcum, ddaily, extra), tbl,
+            f"<p class='note'>Buy &amp; hold = ${BENCH_CAPITAL:,.0f} (NOISE's cap) bought at the {first:%b} {first.day} open, "
+            f"NOISE's first day, and valued at each day's close. Price only, dividends not included. Prices: {html.escape(bench_src)}. "
+            "NOISE is flat overnight and trades up to its cap intraday, so it carries less overnight risk than holding. "
+            f"Bought at the {first:%b} {first.day} close instead, buy &amp; hold would show " + "; ".join(alt) + ". "
+            "A few weeks is far too short to call a winner.</p>"]
+
+
 def newest_export() -> Path | None:
     dl = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Downloads"
     if not dl.is_dir():
@@ -402,8 +535,12 @@ def main(argv=None) -> int:
     ap.add_argument("--push", action="store_true", help="commit and push only docs/noise.html to origin/main")
     a = ap.parse_args(argv)
     since = datetime.strptime(a.since, "%Y-%m-%d").date()
+    client = None
     if a.api:
-        fills = fills_from_api(since)
+        sys.path.insert(0, str(REPO / "tools"))
+        import schwab_api
+        client = schwab_api.SchwabClient(schwab_api.load_config())
+        fills = fills_from_api(since, client)
         source = f"Schwab API, read {datetime.now(ET):%Y-%m-%d %H:%M} ET"
     else:
         src = Path(a.csv) if a.csv else newest_export()
@@ -423,7 +560,8 @@ def main(argv=None) -> int:
         return 2
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(report(trips, still, fills, source, since), encoding="utf-8")
+    bench, bench_src = load_benchmarks(since, client)
+    out.write_text(report(trips, still, fills, source, since, bench, bench_src), encoding="utf-8")
     csv_out = OUT.with_suffix(".csv") if a.pages else out.with_suffix(".csv")   # trade CSV stays out of docs/
     with open(csv_out, "w", newline="") as f:
         w = csv.writer(f)
