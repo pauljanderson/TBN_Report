@@ -52,11 +52,11 @@ COPIES = {   # docs/paper/<name> <- logger's own page
 
 CSS = """
 :root{color-scheme:light;--bg:#fff;--fg:#191919;--mut:#666;--line:rgba(11,11,11,.12);--pos:#1f7a4d;--neg:#c23b3b;
- --s1:#257de0;--s2:#e08a25;--s3:#7a5bbf;--grid:#e7e7e7;--axis:#c2c2c2;--panel:#f7f7f7}
+ --s1:#257de0;--s2:#e08a25;--s3:#7a5bbf;--q:#3d3d3d;--spy:#8a8a8a;--grid:#e7e7e7;--axis:#c2c2c2;--panel:#f7f7f7}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#191919;--fg:#efefef;--mut:#9c9c9c;
- --line:rgba(255,255,255,.12);--pos:#4fbf86;--neg:#eb6263;--s1:#338ced;--s2:#f0a04b;--s3:#a98ce8;--grid:#303030;--axis:#474747;--panel:#222}}
+ --line:rgba(255,255,255,.12);--pos:#4fbf86;--neg:#eb6263;--s1:#338ced;--s2:#f0a04b;--s3:#a98ce8;--q:#e0e0e0;--spy:#9a9a9a;--grid:#303030;--axis:#474747;--panel:#222}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#191919;--fg:#efefef;--mut:#9c9c9c;--line:rgba(255,255,255,.12);--pos:#4fbf86;
- --neg:#eb6263;--s1:#338ced;--s2:#f0a04b;--s3:#a98ce8;--grid:#303030;--axis:#474747;--panel:#222}
+ --neg:#eb6263;--s1:#338ced;--s2:#f0a04b;--s3:#a98ce8;--q:#e0e0e0;--spy:#9a9a9a;--grid:#303030;--axis:#474747;--panel:#222}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1060px;margin:auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 64px}
 h1{font-size:24px;margin:0 0 4px} h2{font-size:17px;margin:30px 0 6px} .sub,.note{color:var(--mut)} .note{font-size:13px;max-width:80ch}
@@ -249,7 +249,7 @@ def sleeve_card(sl: dict) -> str:
     return "".join(h)
 
 
-def lines_chart(series: dict[str, pd.Series], colors: list[str], label: str) -> str:
+def lines_chart(series: dict[str, pd.Series], colors: list[str], label: str, dashes: list[str] | None = None) -> str:
     W, H, L, R, T, B = 980, 280, 64, 16, 14, 28
     idx = sorted(set().union(*[set(s.index) for s in series.values()]))
     allv = [v for s in series.values() for v in s.values] + [0.0]
@@ -266,17 +266,120 @@ def lines_chart(series: dict[str, pd.Series], colors: list[str], label: str) -> 
             p.append(f'<line x1="{L}" x2="{W - R}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="var(--grid)"/>')
         p.append(f'<text x="{L - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{usd(v).replace(".00", "")}</text>')
         v += step
-    for (name, s), col in zip(series.items(), colors):
+    dashes = dashes or [""] * len(series)
+    ends = []
+    for (name, s), col, dash in zip(series.items(), colors, dashes):
         pts = " ".join(f"{x(idx.index(d)):.1f},{y(val):.1f}" for d, val in s.items())
-        p.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2"><title>{html.escape(name)}</title></polyline>')
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        p.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2"{da}><title>{html.escape(name)}</title></polyline>')
         d, val = s.index[-1], s.iloc[-1]
-        p.append(f'<text x="{x(idx.index(d)) - 4:.1f}" y="{y(val) - 6:.1f}" text-anchor="end" style="fill:{col}">{usd(val)}</text>')
+        ends.append([y(val) - 6, x(idx.index(d)) - 4, col, usd(val)])
+    ends.sort()
+    for k in range(1, len(ends)):               # keep end labels from overprinting
+        ends[k][0] = max(ends[k][0], ends[k - 1][0] + 13)
+    for yy, xx, col, txt in ends:
+        p.append(f'<text x="{xx:.1f}" y="{yy:.1f}" text-anchor="end" style="fill:{col}">{txt}</text>')
     every = max(1, len(idx) // 8)
     for i, d in enumerate(idx):
         if i % every == 0 or i == len(idx) - 1:
             p.append(f'<text x="{x(i):.1f}" y="{H - 8}" text-anchor="middle">{d[5:]}</text>')
-    legend = "".join(f"<span><i style='background:{c}'></i>{html.escape(n)}</span>" for n, c in zip(series, colors))
+    legend = "".join(f"<span><i style='background:{c}{';opacity:.7' if dsh else ''}'></i>{html.escape(n)}</span>"
+                     for n, c, dsh in zip(series, colors, dashes))
     return f"<div class='legend'>{legend}</div><svg viewBox='0 0 {W} {H}' role='img' aria-label='{html.escape(label)}'>{''.join(p)}</svg>"
+
+
+# --------------------------------------------------------------------------- buy & hold comparison
+BENCH_CAP = 10_000.0
+
+
+def load_bench(since: str) -> tuple[dict, str]:
+    """QQQ / SPY daily (date, open, close) from `since` on, shared with the NOISE live page. Schwab first (read-only),
+    the repo daily file if that fails. Never raises: the hub must still build without prices."""
+    sys.path.insert(0, str(REPO / "tools" / "noise_trader"))
+    sys.path.insert(0, str(REPO / "tools"))
+    try:
+        import schwab_results as sr
+    except Exception as e:  # noqa: BLE001
+        print(f"benchmarks unavailable: {e}")
+        return {}, ""
+    client = None
+    try:
+        import schwab_api
+        client = schwab_api.SchwabClient(schwab_api.load_config())
+    except Exception as e:  # noqa: BLE001
+        print(f"benchmarks: no Schwab client ({e}); using the repo daily file")
+    return sr.load_benchmarks(date.fromisoformat(since), client)
+
+
+def bench_curves(bench: dict, start: str) -> dict[str, pd.Series]:
+    """$ gain of BENCH_CAP bought at `start`'s open (first trading day on/after it), at each close; str-date index."""
+    out = {}
+    for sym, rows in bench.items():
+        r = [x for x in rows if str(x[0]) >= start]
+        if r:
+            o0 = r[0][1]
+            out[sym] = pd.Series({str(d): BENCH_CAP * (c / o0 - 1) for d, _, c in r})
+    return out
+
+
+def on_axis(cum: pd.Series, axis: list[str]) -> pd.Series:
+    """A sleeve's cumulative $ on every trading day of the axis (0 before its first day, carried over gaps)."""
+    return cum.reindex(sorted(set(axis) | set(cum.index))).ffill().fillna(0.0).reindex(axis).ffill().fillna(0.0)
+
+
+def max_dd(v: pd.Series) -> float:
+    return float((v - v.cummax().clip(lower=0)).min()) if len(v) else 0.0
+
+
+def bench_compare(title: str, start: str, sleeves: dict[str, pd.Series], bench: dict, colors: list[str],
+                  how: str, src: str, chart: bool = True, end: str | None = None) -> str:
+    """Chart + table + one-line verdict: each sleeve's cumulative $ on $10k vs QQQ / SPY buy & hold from `start`."""
+    bc = bench_curves(bench, start)
+    last = max((str(v.index.max()) for v in sleeves.values() if len(v)), default=None)
+    end = min(x for x in (end, last) if x) if (end or last) else None   # same dates on both sides
+    if end:
+        bc = {k: v[v.index <= end] for k, v in bc.items()}
+    if not bc:
+        return f"<p class='note'>Buy &amp; hold comparison unavailable (no QQQ/SPY prices).</p>"
+    axis = sorted(set().union(*[set(s.index) for s in bc.values()]))
+    series = {k: on_axis(v, axis) for k, v in sleeves.items()}
+    for sym in ("QQQ", "SPY"):
+        if sym in bc:
+            series[f"{sym} buy & hold"] = bc[sym].reindex(axis).ffill()
+    q = series.get("QQQ buy & hold")
+    sp = series.get("SPY buy & hold")
+    lines = []
+    for k in sleeves:
+        v = series[k].iloc[-1]
+        parts = [f"{'ahead of' if v >= b.iloc[-1] else 'behind'} {n} by {usd(abs(v - b.iloc[-1])).lstrip('+')}"
+                 for n, b in (("QQQ", q), ("SPY", sp)) if b is not None]
+        lines.append(f"<b>{html.escape(k)}</b> {usd(v)}: {' and '.join(parts)}")
+    tbl = ("<div class='wrap'><table><tr><th class='l'>$10,000 from " + start[5:].replace("-", "/") +
+           "</th><th>Gain</th><th>Return</th><th>Worst drop from a high</th></tr>"
+           + "".join(f"<tr><td class='l'>{html.escape(k)}</td>{td(v.iloc[-1], usd(v.iloc[-1]))}"
+                     f"{td(v.iloc[-1], pct(v.iloc[-1] / BENCH_CAP * 100))}<td>{usd(max_dd(v))}</td></tr>"
+                     for k, v in series.items()) + "</table></div>")
+    first = axis[0]
+    h = [f"<h3 style='margin:14px 0 4px;font-size:15px'>{html.escape(title)}</h3>",
+         f"<p>{'; '.join(lines)}.</p>"]
+    if chart:
+        h.append(lines_chart(series, colors + ["var(--q)", "var(--spy)"], title,
+                             [""] * len(sleeves) + ["", "5 4"]))
+    h += [tbl, f"<p class='note'>{how} Buy &amp; hold = $10,000 bought at the {first[5:].replace('-', '/')} open and valued "
+               f"at each close, price only (no dividends). Prices: {html.escape(src)}. A few weeks is far too short to call a winner.</p>"]
+    return "".join(h)
+
+
+def rv1_book(folder: Path, start: str, arm: str | None = None, mode: str | None = None) -> pd.Series:
+    """Cumulative $ of a $10,000 book split equally across each day's trades (compounded daily)."""
+    led = pd.read_csv(folder / "ledger.csv")
+    led = led[led.net_pct.notna() & (led.date >= start)]
+    if arm:
+        led = led[led.arm == arm]
+    if mode:
+        led = led[led["mode"] == mode]
+    r = led.groupby("date").net_pct.mean() / 100
+    return (BENCH_CAP * ((1 + r).cumprod() - 1)).sort_index()
 
 
 def page(title: str, body: str, desc: str) -> str:
@@ -288,7 +391,7 @@ def page(title: str, body: str, desc: str) -> str:
             "<a href='../noise.html'>NOISE live results</a> · <a href='../index.html'>TBN reports</a></p></main></body></html>")
 
 
-def noise_page(days: pd.DataFrame, trades: pd.DataFrame, bot: pd.DataFrame) -> str:
+def noise_page(days: pd.DataFrame, trades: pd.DataFrame, bot: pd.DataFrame, vs_hold: str = "") -> str:
     cum = {f"Arm {a}": days[days.arm == a].groupby("date").pnl.sum().cumsum() for a in sorted(days.arm.unique())}
     h = ["<h1>NOISE paper trading</h1><p class='sub'>Two paper records of the NOISE day-trading rules. Paper only.</p>",
          "<h2>1. Basket paper log: arms A, B and C, $10,000 each</h2>",
@@ -298,6 +401,8 @@ def noise_page(days: pd.DataFrame, trades: pd.DataFrame, bot: pd.DataFrame) -> s
          "B = + 0.75-unit hard stop (the live rules); C = B + a 1.0/1.0 trailing stop.</p>",
          lines_chart(cum, ["var(--s1)", "var(--s2)", "var(--s3)"], "Cumulative paper P&L by arm"),
          f"<p class='note'>Cumulative from the first backfill day; the forward test starts {BASKET_FORWARD_FROM}.</p>"]
+    if vs_hold:
+        h.append(f"<h2 id='hold'>Forward test vs buying and holding QQQ or SPY</h2>{vs_hold}")
     t = trades.copy()
     h.append("<h2>By symbol, forward only</h2><div class='wrap'><table><tr><th class='l'>Symbol</th>"
              + "".join(f"<th>Arm {a} trades</th><th>Arm {a} avg</th><th>Arm {a} $</th>" for a in sorted(t.arm.unique())) + "</tr>")
@@ -354,6 +459,37 @@ def build(out: Path = OUT) -> list[Path]:
     lv = lvls_sleeve(today)
     if lv:
         sleeves.append(lv)
+
+    # buy & hold comparisons, each from the sleeve's own forward start (Paul, 2026-12-17)
+    bench, bsrc = load_bench("2026-11-16")
+    fwd = bdays[bdays.date >= BASKET_FORWARD_FROM]
+    arms = {f"Arm {a}": fwd[fwd.arm == a].groupby("date").pnl.sum().cumsum() for a in sorted(fwd.arm.unique())}
+    basket_hold = bench_compare(f"NOISE basket arms since {BASKET_FORWARD_FROM[5:].replace('-', '/')} (forward)",
+                                BASKET_FORWARD_FROM, arms, bench, ["var(--s1)", "var(--s2)", "var(--s3)"],
+                                "Each arm is its own $10,000 paper book (up to 4× intraday on calm days, flat overnight).", bsrc)
+    sleeves[0]["table"] = (sleeves[0].get("table", "") + bench_compare(
+        f"Forward since {BASKET_FORWARD_FROM[5:].replace('-', '/')} vs buy & hold", BASKET_FORWARD_FROM, arms, bench,
+        ["var(--s1)", "var(--s2)", "var(--s3)"], "Each arm is its own $10,000 paper book.", bsrc, chart=False)
+        + "<p><a href='noise.html#hold'>Chart →</a></p>")
+    rv1f = EXP / "rv1_spy_paper"
+    if (rv1f / "ledger.csv").exists():
+        led = pd.read_csv(rv1f / "ledger.csv")
+        fstart = str(led[led["mode"] == "daily"].date.min())
+        if fstart != "nan":
+            sleeves[1]["table"] = bench_compare(
+                f"Forward since {fstart[5:].replace('-', '/')} vs buy & hold", fstart,
+                {"RV1 vs SPY": rv1_book(rv1f, fstart, mode="daily")}, bench, ["var(--s1)"],
+                "The paper log puts $10,000 into every trade (up to 14 a day), so for a fair comparison this is a "
+                "$10,000 book split equally across each day's trades, compounded daily, spreads included.", bsrc)
+    rv2 = EXP / "rv1_paper"
+    if (rv2 / "ledger.csv").exists():
+        led = pd.read_csv(rv2 / "ledger.csv")
+        st = str(led.date.min())
+        sleeves[2]["table"] = bench_compare(
+            f"Backfill {st[5:].replace('-', '/')} – {str(led.date.max())[5:].replace('-', '/')} vs buy & hold", st,
+            {"Arm A": rv1_book(rv2, st, arm="A"), "Arm B": rv1_book(rv2, st, arm="B")}, bench,
+            ["var(--s1)", "var(--s2)"], "Backfill only, not a forward test. $10,000 book split equally across each "
+            "day's trades. Buy &amp; hold is measured over the same dates.", bsrc, chart=False, end=str(led.date.max()))
     bslip = bot.live_pnl.sum() - bot.paper_pnl.sum()
     body = ["<h1>Paper trading</h1>",
             f"<p class='sub'>Every TBN paper test, updated each weekday evening. Paper only: no orders. Updated {today:%b} {today.day}, {today.year}.</p>",
@@ -369,7 +505,8 @@ def build(out: Path = OUT) -> list[Path]:
     (out / "index.html").write_text(page("TBN paper trading", "".join(body),
                                          "Hub of every TBN paper-trading test: forward and backfill results per sleeve."), encoding="utf-8")
     written.append(out / "index.html")
-    (out / "noise.html").write_text(noise_page(bdays, btrades, bot).replace("<h2>2.", "<h2 id='bot'>2."), encoding="utf-8")
+    (out / "noise.html").write_text(noise_page(bdays, btrades, bot, basket_hold).replace("<h2>2.", "<h2 id='bot'>2."),
+                                    encoding="utf-8")
     written.append(out / "noise.html")
     for name, src in COPIES.items():
         if src.exists():
