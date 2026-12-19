@@ -98,6 +98,47 @@ def test_benchmark_failure_never_raises():
     assert isinstance(bench, dict)
 
 
+def test_deposits_are_bought_not_counted_as_gain():
+    # $20k at the 600 open; a $6,060 deposit on 12/05 (a Saturday) is bought at the next open (606 on 12/07)
+    p = sr.bench_pnl(BENCH["QQQ"], 20_000.0, [(date(2026, 12, 5), 6_060.0)])
+    assert round(p[date(2026, 12, 4)], 2) == 200.0                       # +1% on $20k
+    assert round(p[date(2026, 12, 7)], 2) == round(20_000 / 600 * 594 + 10 * 594 - 26_060, 2)
+    assert round(p[date(2026, 12, 8)], 2) == round((20_000 / 600 + 10) * 612 - 26_060, 2)
+    assert round(sr.bench_pnl(BENCH["QQQ"], 20_000.0, [(date(2026, 12, 5), 6_060.0), (date(2026, 12, 8), -5_940.0)])
+                 [date(2026, 12, 8)], 2) == round((20_000 / 600 + 10 - 10) * 612 - 20_120, 2)   # withdrawal sells
+
+
+def test_page_uses_the_real_account_money():
+    fills = sr.api_rows_to_fills(ROWS, date(2026, 11, 19))
+    trips, still = sr.match(fills)
+    acct = sr.Account(16_000.0, [(date(2026, 12, 5), 12_000.0)], "test deposits")
+    page = sr.report(trips, still, fills, "Schwab API", date(2026, 11, 19), BENCH, "test prices", acct)
+    assert "$16,000 account, plus $12,000.00 added Dec 5" in page, page[:4000]
+    assert "Return on $28,000" in page and "on its $10,000" not in page
+    noise = sum(t.pnl for t in trips)
+    qqq = sr.bench_pnl(BENCH["QQQ"], 16_000.0, acct.flows)[date(2026, 12, 8)]
+    assert f"{'ahead of' if noise >= qqq else 'behind'} QQQ by {sr.usd(abs(noise - qqq), sign=False)}" in page
+
+
+def test_account_check_flags_missing_money():
+    ok = sr.Account(16_000.0, [(date(2026, 12, 5), 12_000.0)], "api", liq=28_500.0)
+    assert sr.reconcile(ok, 490.0) == ""                                   # off by $10: within tolerance
+    assert "Account check failed" in sr.reconcile(ok, 100.0)              # $400 unexplained
+    assert sr.reconcile(sr.Account(16_000.0, [], "api", liq=1.0, positions=2), 0.0) == ""   # open trades: skip
+    fills = sr.api_rows_to_fills(ROWS, date(2026, 11, 19))
+    trips, still = sr.match(fills)
+    bad = sr.Account(16_000.0, [], "api", liq=99_000.0)
+    assert "Account check failed" in sr.report(trips, still, fills, "Schwab API", date(2026, 11, 19), BENCH, "t", bad)
+
+
+def test_account_falls_back_to_known_deposits():
+    class Broken:
+        def account_numbers(self):
+            raise RuntimeError("401")
+    a = sr.load_account(date(2026, 11, 19), Broken())
+    assert a.start == sr.START_ACCOUNT and a.flows == list(sr.KNOWN_FLOWS) and a.liq is None
+
+
 def main() -> int:
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

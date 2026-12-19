@@ -174,7 +174,75 @@ def match(fills: list[Fill]) -> tuple[list[Trip], dict]:
 
 # --------------------------------------------------------------------------- benchmarks
 BENCH = ("QQQ", "SPY")
-BENCH_CAPITAL = 10_000.0      # NOISE's cap, so both sides put the same money to work
+BENCH_CAPITAL = 10_000.0      # default stake for bench_pnl() when no account is given (paper pages, tests)
+
+# The money NOISE actually trades. From 11/23 the bot sizes from the WHOLE account's liquidation value each morning,
+# so buy & hold must get the same money: the account at the start, plus every deposit on the day it arrived.
+# START_ACCOUNT = account at the 11/19 open: the 11/24 09:20 sizing base $16,569.63 (days.csv) minus NOISE's
+# 11/19-11/20 P&L $353.18; nothing else was ever held in the account. reconcile() re-checks it on every run.
+START_ACCOUNT = 16_216.45
+FLOW_TYPES = ("ACH_RECEIPT", "ACH_DISBURSEMENT", "CASH_RECEIPT", "CASH_DISBURSEMENT", "ELECTRONIC_FUND",
+              "WIRE_IN", "WIRE_OUT", "JOURNAL")
+KNOWN_FLOWS = ((date(2026, 12, 1), 1_000.0), (date(2026, 12, 4), 12_000.0))   # used only without the API
+RECONCILE_TOL = 25.0          # $ the account may differ from start + deposits + NOISE P&L before the page warns
+
+
+@dataclass
+class Account:
+    start: float
+    flows: list                 # [(date, +deposit / -withdrawal)], oldest first
+    source: str
+    liq: float | None = None    # liquidation value now (API only)
+    positions: int = 0          # open positions now (API only)
+
+
+def flows_from_api(since: date, client) -> list[tuple[date, float]]:
+    """Deposits (+) and withdrawals (-) from the Schwab API (read-only GET), by ET date."""
+    accts = client.account_numbers()
+    if len(accts) != 1:
+        raise RuntimeError(f"expected exactly one linked Schwab account, found {len(accts)}")
+    start = datetime(since.year, since.month, since.day, tzinfo=ET) - timedelta(hours=12)
+    end = datetime.now(timezone.utc) + timedelta(minutes=5)
+    out, seen = [], set()
+    for ty in FLOW_TYPES:
+        for t in client.transactions(accts[0]["hashValue"], start, end, types=ty) or []:
+            if t.get("status", "VALID") != "VALID" or t.get("activityId") in seen or not t.get("netAmount"):
+                continue
+            seen.add(t.get("activityId"))
+            when = t.get("tradeDate") or t.get("time")
+            d = datetime.fromisoformat(when.replace("Z", "+00:00").replace("+0000", "+00:00")).astimezone(ET).date()
+            if d >= since:
+                out.append((d, float(t["netAmount"])))
+    return sorted(out)
+
+
+def load_account(since: date, client=None) -> Account:
+    """The money NOISE has had to work with. Never raises: falls back to the frozen deposit list."""
+    if client is not None:
+        try:
+            flows = flows_from_api(since, client)
+            a = client.account(client.account_numbers()[0]["hashValue"], positions=True)
+            sa = a.get("securitiesAccount", a)
+            liq = (sa.get("currentBalances") or {}).get("liquidationValue")
+            return Account(START_ACCOUNT, flows, "Schwab API deposits", float(liq) if liq is not None else None,
+                           len(sa.get("positions") or []))
+        except Exception as e:  # noqa: BLE001
+            print(f"account: Schwab deposits read failed ({e}); using the frozen deposit list")
+    return Account(START_ACCOUNT, list(KNOWN_FLOWS), "frozen deposit list (no API)")
+
+
+def reconcile(acct: Account, noise_total: float) -> str:
+    """'' if the account equals start + deposits + NOISE P&L (within RECONCILE_TOL), else a warning. Skipped when
+    the API wasn't read or positions are open (open P&L isn't in the NOISE total yet)."""
+    if acct.liq is None or acct.positions:
+        return ""
+    want = acct.start + sum(a for _, a in acct.flows) + noise_total
+    gap = acct.liq - want
+    if abs(gap) <= RECONCILE_TOL:
+        return ""
+    return (f"Account check failed: Schwab shows ${acct.liq:,.2f}, but start ${acct.start:,.2f} + deposits "
+            f"${sum(a for _, a in acct.flows):,.2f} + NOISE {usd(noise_total)} = ${want:,.2f} (off by {usd(gap)}). "
+            "A deposit, withdrawal or non-NOISE trade is missing, so the buy & hold comparison may be wrong.")
 
 
 def bench_from_schwab(sym: str, since: date, client) -> list[tuple[date, float, float]]:
@@ -223,10 +291,24 @@ def load_benchmarks(since: date, client=None) -> tuple[dict, str]:
     return out, " + ".join(sorted(src))
 
 
-def bench_pnl(rows: list[tuple[date, float, float]]) -> dict[date, float]:
-    """$ gain of BENCH_CAPITAL bought at the first day's open, valued at each close (price only)."""
-    o0 = rows[0][1]
-    return {d: BENCH_CAPITAL * (c / o0 - 1) for d, _, c in rows}
+def bench_pnl(rows: list[tuple[date, float, float]], start: float = BENCH_CAPITAL, flows=(),
+              buy: str = "open") -> dict[date, float]:
+    """$ gain of `start` bought at the first day's open (or close), plus each deposit (withdrawal) bought (sold) at
+    the open of the first trading day on or after it arrived, valued at each close (price only). Gain = value minus
+    the money put in so far, so deposits are never counted as gains."""
+    shares = start / (rows[0][1] if buy == "open" else rows[0][2])
+    put, out = start, {}
+    early = [f for f in flows if f[0] <= rows[0][0]]          # money there before day 1: in at the same price
+    for _, amt in early:
+        shares += amt / (rows[0][1] if buy == "open" else rows[0][2])
+        put += amt
+    pending = sorted(f for f in flows if f[0] > rows[0][0])
+    for d, o, c in rows:
+        while pending and pending[0][0] <= d:
+            shares += pending[0][1] / o
+            put += pending.pop(0)[1]
+        out[d] = shares * c - put
+    return out
 
 
 def max_drawdown(curve: list[float]) -> float:
@@ -398,7 +480,7 @@ def daily_chart(days, daily) -> str:
 
 
 def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since: date,
-           bench: dict | None = None, bench_src: str = "") -> str:
+           bench: dict | None = None, bench_src: str = "", acct: Account | None = None) -> str:
     by_day = defaultdict(float)
     for t in trips:
         by_day[t.closed] += t.pnl
@@ -431,7 +513,7 @@ def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since
          "<div class='tiles'>" + "".join(f"<div class='tile'><div class='k'>{k}</div><div class='v'>{v}</div></div>" for k, v in tiles)
          + "</div>"]
     if days and bench:
-        h += bench_section(days, daily, bench, bench_src, since)
+        h += bench_section(days, daily, bench, bench_src, since, acct)
     if days:
         if not bench:                   # no prices: the plain NOISE-only curve
             h += ["<h2>Cumulative P&amp;L</h2>", cum_chart(days, cum, daily)]
@@ -472,9 +554,10 @@ def report(trips: list[Trip], still: dict, fills: list[Fill], source: str, since
     return "\n".join(h)
 
 
-def bench_section(days, daily, bench, bench_src, since) -> list[str]:
-    """Cumulative NOISE vs QQQ / SPY buy & hold on every trading day since inception."""
-    pnl = {s: bench_pnl(r) for s, r in bench.items()}
+def bench_section(days, daily, bench, bench_src, since, acct: Account | None = None) -> list[str]:
+    """Cumulative NOISE vs QQQ / SPY buy & hold of the same money (the account at the start + each deposit)."""
+    acct = acct or Account(BENCH_CAPITAL, [], "fixed stake")
+    pnl = {s: bench_pnl(r, acct.start, acct.flows) for s, r in bench.items()}
     axis = sorted(set(days) | {d for m in pnl.values() for d in m})
     by_day = dict(zip(days, daily))
     ddaily = [by_day.get(d, 0.0) for d in axis]
@@ -491,6 +574,7 @@ def bench_section(days, daily, bench, bench_src, since) -> list[str]:
                 vals.append(last)
             extra[f"{s} buy & hold"] = (col, vals)
     noise_tot = dcum[-1]
+    put = acct.start + sum(a for d, a in acct.flows if d <= axis[-1])
     rows = [("NOISE (traded)", noise_tot, max_drawdown(dcum), dcum)]
     rows += [(k, v[1][-1], max_drawdown(v[1]), v[1]) for k, v in extra.items()]
     cmp = []
@@ -500,18 +584,29 @@ def bench_section(days, daily, bench, bench_src, since) -> list[str]:
     first = bench[next(iter(bench))][0][0]
     alt = []                                    # the same buy, but at the first day's close (sensitivity)
     for sym, r in bench.items():
-        o0, c0, cl = r[0][1], r[0][2], r[-1][2]
-        alt.append(f"{sym} {usd(BENCH_CAPITAL * (cl / c0 - 1))} (that day it went {(c0 / o0 - 1) * 100:+.1f}%)")
-    verdict = (f"<p class='verdict'>Since {since:%b} {since.day}, NOISE has made <b>{usd(noise_tot)}</b> on its $10,000. "
-               f"That puts it <b>{' and '.join(cmp)}</b> on the same $10,000 just bought and held.</p>")
-    tbl = ("<table><tr><th>Same $10,000 since " + f"{first:%b} {first.day}" + "</th><th>Gain</th><th>Return</th>"
-           "<th>Worst drop from a high</th></tr>"
-           + "".join(f"<tr><td>{html.escape(k)}</td><td>{usd(t)}</td><td>{t / BENCH_CAPITAL * 100:+.2f}%</td><td>{usd(dd)}</td></tr>"
+        o0, c0 = r[0][1], r[0][2]
+        alt.append(f"{sym} {usd(bench_pnl(r, acct.start, acct.flows, buy='close')[r[-1][0]])} "
+                   f"(that day it went {(c0 / o0 - 1) * 100:+.1f}%)")
+    deps = [(d, a) for d, a in acct.flows if d <= axis[-1]]
+    dep_txt = (", plus " + " and ".join(f"{usd(a, sign=False)} {'added' if a > 0 else 'taken out'} {d:%b} {d.day}"
+                                        for d, a in deps)) if deps else ""
+    money = f"${acct.start:,.0f} account{dep_txt}"
+    verdict = (f"<p class='verdict'>Since {since:%b} {since.day}, NOISE has made <b>{usd(noise_tot)}</b> trading the "
+               f"{money}. That puts it <b>{' and '.join(cmp)}</b> on the same money just bought and held.</p>")
+    tbl = ("<table><tr><th>Same money since " + f"{first:%b} {first.day}" + "</th><th>Gain</th>"
+           f"<th>Return on ${put:,.0f}</th><th>Worst drop from a high</th></tr>"
+           + "".join(f"<tr><td>{html.escape(k)}</td><td>{usd(t)}</td><td>{t / put * 100:+.2f}%</td><td>{usd(dd)}</td></tr>"
                      for k, t, dd, _ in rows) + "</table>")
-    return ["<h2>NOISE vs buying and holding QQQ or SPY</h2>", verdict, cum_chart(axis, dcum, ddaily, extra), tbl,
-            f"<p class='note'>Buy &amp; hold = ${BENCH_CAPITAL:,.0f} (NOISE's cap) bought at the {first:%b} {first.day} open, "
-            f"NOISE's first day, and valued at each day's close. Price only, dividends not included. Prices: {html.escape(bench_src)}. "
-            "NOISE is flat overnight and trades up to its cap intraday, so it carries less overnight risk than holding. "
+    warn = reconcile(acct, noise_tot) if acct.source != "fixed stake" else ""
+    return ["<h2>NOISE vs buying and holding QQQ or SPY</h2>", verdict,
+            *( [f"<p class='verdict' style='color:var(--neg)'>{html.escape(warn)}</p>"] if warn else []),
+            cum_chart(axis, dcum, ddaily, extra), tbl,
+            f"<p class='note'>Buy &amp; hold = the account's ${acct.start:,.2f} bought at the {first:%b} {first.day} open, "
+            "NOISE's first day, and each deposit bought at the open of the first trading day after it arrived "
+            f"({html.escape(acct.source)}). Gains never include the deposits themselves. That is the same money NOISE "
+            "sizes from: since Nov 23 it trades up to 50% of the account in QQQ and 10% in each basket stock (Nov 19-20 it "
+            "was QQQ only, up to $10,000). Valued at each day's close; price only, dividends not included. "
+            f"Prices: {html.escape(bench_src)}. NOISE is flat overnight, so it carries less overnight risk than holding. "
             f"Bought at the {first:%b} {first.day} close instead, buy &amp; hold would show " + "; ".join(alt) + ". "
             "A few weeks is far too short to call a winner.</p>"]
 
@@ -561,7 +656,14 @@ def main(argv=None) -> int:
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     bench, bench_src = load_benchmarks(since, client)
-    out.write_text(report(trips, still, fills, source, since, bench, bench_src), encoding="utf-8")
+    acct = load_account(since, client)
+    warn = reconcile(acct, sum(t.pnl for t in trips))
+    if warn:
+        print(warn)
+        if a.push:
+            subprocess.run([sys.executable, str(REPO / "tools" / "ntfy_job_done.py"), "--audience", "paul",
+                            "-t", "NOISE page: account check failed", "-m", warn], check=False)
+    out.write_text(report(trips, still, fills, source, since, bench, bench_src, acct), encoding="utf-8")
     csv_out = OUT.with_suffix(".csv") if a.pages else out.with_suffix(".csv")   # trade CSV stays out of docs/
     with open(csv_out, "w", newline="") as f:
         w = csv.writer(f)
