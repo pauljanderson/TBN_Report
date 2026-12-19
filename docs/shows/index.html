@@ -57,6 +57,15 @@ body {
   color: var(--muted); font-size: 0.92rem;
 }
 .stats strong { color: var(--ink); font-weight: 600; }
+.recent-toggle {
+  display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 0.9rem;
+  cursor: pointer; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 1.4rem; font-weight: 600; color: var(--head);
+}
+.recent-toggle select { color: inherit; font: inherit; background: transparent; border: none; cursor: pointer; }
+.recent-toggle { flex-wrap: wrap; }
+.show[hidden] { display: none; }
+#recent-status { color: var(--muted); margin: 0.65rem 0 1rem; }
 .legend { display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap; }
 .legend span {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -193,8 +202,9 @@ body {
     <p class="lede">Who's playing near you, where, and when — from your local upcoming-shows sync. Dates use venue-local time (US state timezone when the event has no zone). Headliners and openers/co-bills feed the Spotify playlist; tributes stay on the calendar only.</p>
     <div class="stats">
       <a href="#all-shows">Jump to show list</a>
-      <span><strong>130</strong> shows</span>
-      <span><strong>130</strong> headliner</span>
+      <a href="#recent">Recently added</a>
+      <span><strong>128</strong> shows</span>
+      <span><strong>128</strong> headliner</span>
       <span><strong>0</strong> tribute (calendar only)</span>
       <span>states <strong>MA, RI</strong></span>
       <span>window <strong>365d</strong></span>
@@ -213,11 +223,7 @@ body {
       <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
     </tr></thead>
     <tbody>
-      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day has-shows today"><div class="dom">17</div><div class="chips"><a class="chip chip-head" href="#show-1797483600-carissa-johnson-sally-o-brien-s" title="Carissa Johnson @ Sally O&#x27;Brien&#x27;s
-Sally O&#x27;Brien&#x27;s
-Somerville, MA
-2026-12-17 00:00 EST
-matched: Carissa Johnson">Carissa Johnson @ Sally O&#x27;Brien&#x27;s</a></div></td><td class="day"><div class="dom">18</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">19</div><div class="chips"><a class="chip chip-head" href="#show-1797728400-american-football-palladium" title="American Football @ Palladium
+      <tr><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day out"><div class="dom"></div><div class="chips"></div></td><td class="day"><div class="dom">1</div><div class="chips"></div></td><td class="day"><div class="dom">2</div><div class="chips"></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td><td class="day"><div class="dom">4</div><div class="chips"></div></td><td class="day"><div class="dom">5</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">6</div><div class="chips"></div></td><td class="day"><div class="dom">7</div><div class="chips"></div></td><td class="day"><div class="dom">8</div><div class="chips"></div></td><td class="day"><div class="dom">9</div><div class="chips"></div></td><td class="day"><div class="dom">10</div><div class="chips"></div></td><td class="day"><div class="dom">11</div><div class="chips"></div></td><td class="day"><div class="dom">12</div><div class="chips"></div></td></tr><tr><td class="day"><div class="dom">13</div><div class="chips"></div></td><td class="day"><div class="dom">14</div><div class="chips"></div></td><td class="day"><div class="dom">15</div><div class="chips"></div></td><td class="day"><div class="dom">16</div><div class="chips"></div></td><td class="day"><div class="dom">17</div><div class="chips"></div></td><td class="day today"><div class="dom">18</div><div class="chips"></div></td><td class="day has-shows"><div class="dom">19</div><div class="chips"><a class="chip chip-head" href="#show-1797728400-american-football-palladium" title="American Football @ Palladium
 Palladium
 Worcester, MA
 2026-12-19 20:00 EST
@@ -481,11 +487,7 @@ matched: BODEGA">BODEGA @ Royale Boston</a><a class="chip chip-head" href="#show
 The Sinclair
 Cambridge, MA
 2027-04-02 19:00 EDT
-matched: Teenage Fanclub">Teenage Fanclub @ The Sinclair</a></div></td><td class="day has-shows"><div class="dom">3</div><div class="chips"><a class="chip chip-head" href="#show-1806775200-the-ocean-blue-providence-performing-arts-center" title="The Ocean Blue @ Providence Performing Arts Center
-Providence Performing Arts Center
-Providence, RI
-2027-04-03 14:00 EDT
-matched: The Ocean Blue">The Ocean Blue @ Providence Performing Arts Center</a></div></td></tr><tr><td class="day has-shows"><div class="dom">4</div><div class="chips"><a class="chip chip-head" href="#show-1806883200-calvin-harris-td-garden" title="Calvin Harris @ TD Garden
+matched: Teenage Fanclub">Teenage Fanclub @ The Sinclair</a></div></td><td class="day"><div class="dom">3</div><div class="chips"></div></td></tr><tr><td class="day has-shows"><div class="dom">4</div><div class="chips"><a class="chip chip-head" href="#show-1806883200-calvin-harris-td-garden" title="Calvin Harris @ TD Garden
 TD Garden
 Boston, MA
 2027-04-04 20:00 EDT
@@ -860,25 +862,19 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
 
 
   <h2 class="list-head" id="all-shows">All shows</h2>
+  <label class="recent-toggle" id="recent">Recently added
+    <select id="recent-only">
+      <option value="0">All shows</option>
+      <option value="1">Past 24 hours</option>
+      <option value="3">Past 3 days</option>
+      <option value="7">Past 7 days</option>
+    </select>
+  </label>
+  <p id="recent-status" role="status"></p>
   <p class="rank-key">Circled numbers rank the 10 artists on this calendar with the most liked songs. Ties go alphabetically.</p>
   <section class="list">
     
-<article class="show headliner" id="show-1797483600-carissa-johnson-sally-o-brien-s">
-  <div class="when">
-    <span class="dow">Thursday</span>
-    <span class="date">2026-12-17</span>
-    <span class="time">00:00 EST</span>
-  </div>
-  <div class="body">
-    <h3><a href="https://www.songkick.com/concerts/43470986-linneas-garden-at-sally-obriens?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">Carissa Johnson @ Sally O&#x27;Brien&#x27;s</a></h3>
-    <p class="meta">Sally O&#x27;Brien&#x27;s</p>
-    <p class="meta">Somerville, MA</p>
-    <div class="artist-likes"><span>Carissa Johnson</span><strong>2 liked songs</strong></div>
-  </div>
-  <div class="badge">on playlist</div>
-</article>
-
-<article class="show headliner" id="show-1797728400-american-football-palladium">
+<article class="show headliner" id="show-1797728400-american-football-palladium" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2026-12-19</span>
@@ -893,7 +889,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1798588800-fantastic-cat-iron-horse-music-hall">
+<article class="show headliner" id="show-1798588800-fantastic-cat-iron-horse-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2026-12-29</span>
@@ -908,7 +904,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1798675200-fantastic-cat-iron-horse-music-hall">
+<article class="show headliner" id="show-1798675200-fantastic-cat-iron-horse-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2026-12-30</span>
@@ -923,7 +919,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1798677000-deer-tick-city-winery-boston">
+<article class="show headliner" id="show-1798677000-deer-tick-city-winery-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2026-12-30</span>
@@ -938,7 +934,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1798761600-tauk-house-of-blues-boston">
+<article class="show headliner" id="show-1798761600-tauk-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2026-12-31</span>
@@ -953,7 +949,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1798769700-deer-tick-city-winery-boston">
+<article class="show headliner" id="show-1798769700-deer-tick-city-winery-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2026-12-31</span>
@@ -968,7 +964,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1799298000-kiwi-jr-deep-cuts">
+<article class="show headliner" id="show-1799298000-kiwi-jr-deep-cuts" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-01-07</span>
@@ -983,7 +979,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1800061200-jess-williamson-the-sinclair">
+<article class="show headliner" id="show-1800061200-jess-williamson-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-01-15</span>
@@ -998,7 +994,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1800061200-rage-against-the-machine-the-cabot">
+<article class="show headliner" id="show-1800061200-rage-against-the-machine-the-cabot" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-01-15</span>
@@ -1013,7 +1009,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1800234000-macy-todd-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1800234000-macy-todd-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-01-17</span>
@@ -1028,7 +1024,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1800750600-the-smithereens-city-winery-boston">
+<article class="show headliner" id="show-1800750600-the-smithereens-city-winery-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-01-23</span>
@@ -1043,7 +1039,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1800750600-titus-andronicus-f-te-music-hall">
+<article class="show headliner" id="show-1800750600-titus-andronicus-f-te-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-01-23</span>
@@ -1058,7 +1054,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1801717200-wednesday-roadrunner">
+<article class="show headliner" id="show-1801717200-wednesday-roadrunner" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-02-04</span>
@@ -1073,7 +1069,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802044800-the-lemonheads-greenwich-odeum">
+<article class="show headliner" id="show-1802044800-the-lemonheads-greenwich-odeum" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-02-07</span>
@@ -1088,7 +1084,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802219400-ani-difranco-groton-hill-music-center">
+<article class="show headliner" id="show-1802219400-ani-difranco-groton-hill-music-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-02-09</span>
@@ -1103,7 +1099,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802221200-brown-horse-the-rockwell">
+<article class="show headliner" id="show-1802221200-brown-horse-the-rockwell" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-02-09</span>
@@ -1118,7 +1114,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802305800-ani-difranco-groton-hill-music-center">
+<article class="show headliner" id="show-1802305800-ani-difranco-groton-hill-music-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-02-10</span>
@@ -1133,7 +1129,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802305800-the-lemonheads-brighton-music-hall">
+<article class="show headliner" id="show-1802305800-the-lemonheads-brighton-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-02-10</span>
@@ -1148,7 +1144,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802309400-cloud-nothings-the-sinclair">
+<article class="show headliner" id="show-1802309400-cloud-nothings-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-02-10</span>
@@ -1163,7 +1159,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802556000-goldfinger-house-of-blues-boston">
+<article class="show headliner" id="show-1802556000-goldfinger-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-02-13</span>
@@ -1178,7 +1174,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802563200-lucinda-williams-academy-of-music-theatre">
+<article class="show headliner" id="show-1802563200-lucinda-williams-academy-of-music-theatre" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-02-13</span>
@@ -1193,7 +1189,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802565000-lucinda-williams-the-academy-of-music-theatre">
+<article class="show headliner" id="show-1802565000-lucinda-williams-the-academy-of-music-theatre" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-02-13</span>
@@ -1208,7 +1204,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1802736000-snail-mail-the-sinclair">
+<article class="show headliner" id="show-1802736000-snail-mail-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-02-15</span>
@@ -1223,7 +1219,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1803168000-dan-reeder-center-for-arts-at-the-armory">
+<article class="show headliner" id="show-1803168000-dan-reeder-center-for-arts-at-the-armory" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-02-20</span>
@@ -1238,7 +1234,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1803342600-august-ponthier-academy-of-music-theatre">
+<article class="show headliner" id="show-1803342600-august-ponthier-academy-of-music-theatre" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-02-22</span>
@@ -1253,7 +1249,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1803430800-august-ponthier-the-strand-ballroom-theatre">
+<article class="show headliner" id="show-1803430800-august-ponthier-the-strand-ballroom-theatre" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-02-23</span>
@@ -1268,7 +1264,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1803776400-guster-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1803776400-guster-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-02-27</span>
@@ -1283,7 +1279,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1803949200-gracie-abrams-td-garden">
+<article class="show headliner" id="show-1803949200-gracie-abrams-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-03-01</span>
@@ -1298,7 +1294,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804035600-gracie-abrams-td-garden">
+<article class="show headliner" id="show-1804035600-gracie-abrams-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-03-02</span>
@@ -1313,7 +1309,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804291200-greta-van-fleet-td-garden">
+<article class="show headliner" id="show-1804291200-greta-van-fleet-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-03-05</span>
@@ -1328,7 +1324,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804723200-dropkick-murphys-massmutual-center">
+<article class="show headliner" id="show-1804723200-dropkick-murphys-massmutual-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-03-10</span>
@@ -1343,7 +1339,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804809600-kevin-morby-royale-boston">
+<article class="show headliner" id="show-1804809600-kevin-morby-royale-boston" data-found="2026-12-17T21:01:44Z">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-03-11</span>
@@ -1358,7 +1354,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804809600-modest-mouse-royale-boston">
+<article class="show headliner" id="show-1804809600-modest-mouse-royale-boston" data-found="2026-12-17T21:01:44Z">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-03-11</span>
@@ -1373,7 +1369,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804896000-dropkick-murphys-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1804896000-dropkick-murphys-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-03-12</span>
@@ -1388,7 +1384,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804982400-dinosaur-jr-house-of-blues-boston">
+<article class="show headliner" id="show-1804982400-dinosaur-jr-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-03-13</span>
@@ -1403,7 +1399,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1804982400-dropkick-murphys-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1804982400-dropkick-murphys-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-03-13</span>
@@ -1418,7 +1414,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805054400-brian-fallon-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1805054400-brian-fallon-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-03-14</span>
@@ -1433,7 +1429,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805083200-hurray-for-the-riff-raff-paradise-rock-club">
+<article class="show headliner" id="show-1805083200-hurray-for-the-riff-raff-paradise-rock-club" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-03-15</span>
@@ -1448,7 +1444,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805256000-the-sophs-royale-boston">
+<article class="show headliner" id="show-1805256000-the-sophs-royale-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-03-17</span>
@@ -1463,7 +1459,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805317200-dropkick-murphys-house-of-blues-boston">
+<article class="show headliner" id="show-1805317200-dropkick-murphys-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-03-17</span>
@@ -1478,7 +1474,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805320800-gang-of-youths-royale-boston">
+<article class="show headliner" id="show-1805320800-gang-of-youths-royale-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-03-17</span>
@@ -1493,7 +1489,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805410800-blondshell-house-of-blues-boston">
+<article class="show headliner" id="show-1805410800-blondshell-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-03-18</span>
@@ -1508,7 +1504,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805688000-superchunk-the-drake">
+<article class="show headliner" id="show-1805688000-superchunk-the-drake" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-03-22</span>
@@ -1523,7 +1519,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805760000-superchunk-the-drake">
+<article class="show headliner" id="show-1805760000-superchunk-the-drake" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-03-22</span>
@@ -1538,7 +1534,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1805760000-tanner-york-the-drake">
+<article class="show headliner" id="show-1805760000-tanner-york-the-drake" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-03-22</span>
@@ -1553,7 +1549,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806105600-collective-soul-bally-s-event-center">
+<article class="show headliner" id="show-1806105600-collective-soul-bally-s-event-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-03-26</span>
@@ -1568,7 +1564,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806105600-sprints-roadrunner">
+<article class="show headliner" id="show-1806105600-sprints-roadrunner" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-03-26</span>
@@ -1583,7 +1579,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806537600-calvin-harris-td-garden">
+<article class="show headliner" id="show-1806537600-calvin-harris-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-03-31</span>
@@ -1598,7 +1594,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806537600-chris-farren-warehouse-xi">
+<article class="show headliner" id="show-1806537600-chris-farren-warehouse-xi" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-03-31</span>
@@ -1613,7 +1609,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806552000-teenage-fanclub-the-drake">
+<article class="show headliner" id="show-1806552000-teenage-fanclub-the-drake" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-01</span>
@@ -1628,7 +1624,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806624000-calvin-harris-td-garden">
+<article class="show headliner" id="show-1806624000-calvin-harris-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-01</span>
@@ -1643,7 +1639,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806624000-teenage-fanclub-the-drake">
+<article class="show headliner" id="show-1806624000-teenage-fanclub-the-drake" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-01</span>
@@ -1658,7 +1654,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806703200-bodega-royale-boston">
+<article class="show headliner" id="show-1806703200-bodega-royale-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-02</span>
@@ -1673,7 +1669,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806706800-teenage-fanclub-the-sinclair">
+<article class="show headliner" id="show-1806706800-teenage-fanclub-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-02</span>
@@ -1688,22 +1684,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806775200-the-ocean-blue-providence-performing-arts-center">
-  <div class="when">
-    <span class="dow">Saturday</span>
-    <span class="date">2027-04-03</span>
-    <span class="time">14:00 EDT</span>
-  </div>
-  <div class="body">
-    <h3><a href="https://www.songkick.com/concerts/43570619-ocean-blue-at-providence-performing-arts-center?utm_medium=organic&amp;utm_source=microformat" target="_blank" rel="noopener noreferrer" title="Open event page">The Ocean Blue @ Providence Performing Arts Center</a></h3>
-    <p class="meta">Providence Performing Arts Center</p>
-    <p class="meta">Providence, RI</p>
-    <div class="artist-likes"><span>The Ocean Blue</span><strong>0 liked songs</strong></div>
-  </div>
-  <div class="badge">on playlist</div>
-</article>
-
-<article class="show headliner" id="show-1806883200-calvin-harris-td-garden">
+<article class="show headliner" id="show-1806883200-calvin-harris-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-04-04</span>
@@ -1718,7 +1699,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1806969600-todd-rundgren-wilbur-theatre">
+<article class="show headliner" id="show-1806969600-todd-rundgren-wilbur-theatre" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-05</span>
@@ -1733,7 +1714,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807135200-rat-boy-house-of-blues-boston">
+<article class="show headliner" id="show-1807135200-rat-boy-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-07</span>
@@ -1748,7 +1729,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807135200-the-interrupters-house-of-blues-boston">
+<article class="show headliner" id="show-1807135200-the-interrupters-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-07</span>
@@ -1763,7 +1744,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807142400-death-cab-for-cutie-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1807142400-death-cab-for-cutie-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-07</span>
@@ -1778,7 +1759,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807142400-swapmeet-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1807142400-swapmeet-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-07</span>
@@ -1793,7 +1774,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807228800-death-cab-for-cutie-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1807228800-death-cab-for-cutie-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-08</span>
@@ -1808,7 +1789,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807228800-swapmeet-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1807228800-swapmeet-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-08</span>
@@ -1823,7 +1804,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807311600-blackwater-holylight-paradise-rock-club">
+<article class="show headliner" id="show-1807311600-blackwater-holylight-paradise-rock-club" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-09</span>
@@ -1838,7 +1819,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807311600-elder-paradise-rock-club">
+<article class="show headliner" id="show-1807311600-elder-paradise-rock-club" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-09</span>
@@ -1853,7 +1834,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807315200-blackwater-holylight-paradise-rock-club">
+<article class="show headliner" id="show-1807315200-blackwater-holylight-paradise-rock-club" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-09</span>
@@ -1868,7 +1849,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807315200-elder-paradise-rock-club">
+<article class="show headliner" id="show-1807315200-elder-paradise-rock-club" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-09</span>
@@ -1883,7 +1864,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807570800-ash-brighton-music-hall">
+<article class="show headliner" id="show-1807570800-ash-brighton-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-12</span>
@@ -1898,7 +1879,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807574400-ash-brighton-music-hall">
+<article class="show headliner" id="show-1807574400-ash-brighton-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-12</span>
@@ -1913,7 +1894,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807830000-diiv-the-sinclair">
+<article class="show headliner" id="show-1807830000-diiv-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-15</span>
@@ -1928,7 +1909,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1807916400-david-j-sonia">
+<article class="show headliner" id="show-1807916400-david-j-sonia" data-found="2026-12-17T21:01:44Z">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-16</span>
@@ -1943,7 +1924,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808006400-ty-segall-f-te-music-hall">
+<article class="show headliner" id="show-1808006400-ty-segall-f-te-music-hall" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-04-17</span>
@@ -1958,7 +1939,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808175600-gwenifer-raymond-the-sinclair">
+<article class="show headliner" id="show-1808175600-gwenifer-raymond-the-sinclair" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-19</span>
@@ -1973,7 +1954,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808179200-gwenifer-raymond-the-sinclair">
+<article class="show headliner" id="show-1808179200-gwenifer-raymond-the-sinclair" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-19</span>
@@ -1988,7 +1969,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808265600-sam-fender-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1808265600-sam-fender-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-04-20</span>
@@ -2003,7 +1984,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808352000-sam-fender-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1808352000-sam-fender-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-21</span>
@@ -2018,7 +1999,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808438400-westside-cowboy-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1808438400-westside-cowboy-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-04-22</span>
@@ -2033,7 +2014,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808524800-westside-cowboy-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1808524800-westside-cowboy-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-04-23</span>
@@ -2048,7 +2029,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808609400-steve-hackett-berklee-performance-center">
+<article class="show headliner" id="show-1808609400-steve-hackett-berklee-performance-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-04-24</span>
@@ -2063,7 +2044,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808611200-mike-watt-the-drake">
+<article class="show headliner" id="show-1808611200-mike-watt-the-drake" data-found="2026-12-17T21:01:44Z">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-04-24</span>
@@ -2078,7 +2059,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808692200-mike-watt-sonia-live-music-venue">
+<article class="show headliner" id="show-1808692200-mike-watt-sonia-live-music-venue" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-04-25</span>
@@ -2093,7 +2074,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808780400-temples-the-sinclair">
+<article class="show headliner" id="show-1808780400-temples-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-26</span>
@@ -2108,7 +2089,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808784000-temples-the-sinclair">
+<article class="show headliner" id="show-1808784000-temples-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-04-26</span>
@@ -2123,7 +2104,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808870400-the-cult-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1808870400-the-cult-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-04-27</span>
@@ -2138,7 +2119,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808953200-the-lathums-house-of-blues-boston">
+<article class="show headliner" id="show-1808953200-the-lathums-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-28</span>
@@ -2153,7 +2134,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1808953200-the-wombats-house-of-blues-boston">
+<article class="show headliner" id="show-1808953200-the-wombats-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-04-28</span>
@@ -2168,7 +2149,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809216000-crowded-house-shubert-theatre-boch-center">
+<article class="show headliner" id="show-1809216000-crowded-house-shubert-theatre-boch-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-05-01</span>
@@ -2183,7 +2164,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809298800-elbow-royale-boston">
+<article class="show headliner" id="show-1809298800-elbow-royale-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-05-02</span>
@@ -2198,7 +2179,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809302400-crowded-house-shubert-theatre-boch-center">
+<article class="show headliner" id="show-1809302400-crowded-house-shubert-theatre-boch-center" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-05-02</span>
@@ -2213,7 +2194,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809302400-elbow-royale-boston">
+<article class="show headliner" id="show-1809302400-elbow-royale-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-05-02</span>
@@ -2228,7 +2209,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809388800-angine-de-poitrine-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1809388800-angine-de-poitrine-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-05-03</span>
@@ -2243,7 +2224,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809473400-nick-cave-shubert-theatre-boch-center">
+<article class="show headliner" id="show-1809473400-nick-cave-shubert-theatre-boch-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-05-04</span>
@@ -2258,7 +2239,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809559800-nick-cave-shubert-theatre-boch-center">
+<article class="show headliner" id="show-1809559800-nick-cave-shubert-theatre-boch-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-05-05</span>
@@ -2273,7 +2254,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809648000-trixie-mattel-big-night-live">
+<article class="show headliner" id="show-1809648000-trixie-mattel-big-night-live" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-05-06</span>
@@ -2288,7 +2269,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809820800-getdown-services-the-sinclair">
+<article class="show headliner" id="show-1809820800-getdown-services-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-05-08</span>
@@ -2303,7 +2284,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809820800-yo-la-tengo-paradise-rock-club">
+<article class="show headliner" id="show-1809820800-yo-la-tengo-paradise-rock-club" data-found="2026-12-15T01:23:42Z">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-05-08</span>
@@ -2318,7 +2299,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1809907200-yo-la-tengo-paradise-rock-club">
+<article class="show headliner" id="show-1809907200-yo-la-tengo-paradise-rock-club" data-found="2026-12-15T01:23:42Z">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-05-09</span>
@@ -2333,7 +2314,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810162800-all-them-witches-paradise-rock-club">
+<article class="show headliner" id="show-1810162800-all-them-witches-paradise-rock-club" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-05-12</span>
@@ -2348,7 +2329,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810162800-ron-gallo-the-sinclair">
+<article class="show headliner" id="show-1810162800-ron-gallo-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-05-12</span>
@@ -2363,7 +2344,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810166400-ron-gallo-the-sinclair">
+<article class="show headliner" id="show-1810166400-ron-gallo-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-05-12</span>
@@ -2378,7 +2359,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810247400-frank-turner-house-of-blues-boston">
+<article class="show headliner" id="show-1810247400-frank-turner-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-05-13</span>
@@ -2393,7 +2374,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810333800-frank-turner-house-of-blues-boston">
+<article class="show headliner" id="show-1810333800-frank-turner-house-of-blues-boston" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-05-14</span>
@@ -2408,7 +2389,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810339200-clap-your-hands-say-yeah-the-sinclair">
+<article class="show headliner" id="show-1810339200-clap-your-hands-say-yeah-the-sinclair" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-05-14</span>
@@ -2423,7 +2404,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1810769400-carly-rae-jepsen-mgm-music-hall-at-fenway">
+<article class="show headliner" id="show-1810769400-carly-rae-jepsen-mgm-music-hall-at-fenway" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-05-19</span>
@@ -2438,7 +2419,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811030400-the-airborne-toxic-event-orpheum-theatre">
+<article class="show headliner" id="show-1811030400-the-airborne-toxic-event-orpheum-theatre" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-05-22</span>
@@ -2453,7 +2434,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811197800-pixies-td-garden">
+<article class="show headliner" id="show-1811197800-pixies-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-05-24</span>
@@ -2468,7 +2449,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811197800-queens-of-the-stone-age-td-garden">
+<article class="show headliner" id="show-1811197800-queens-of-the-stone-age-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-05-24</span>
@@ -2483,7 +2464,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811197800-wheelchair-sports-camp-td-garden">
+<article class="show headliner" id="show-1811197800-wheelchair-sports-camp-td-garden" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-05-24</span>
@@ -2498,7 +2479,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811628000-noah-kahan-fenway-park">
+<article class="show headliner" id="show-1811628000-noah-kahan-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-05-29</span>
@@ -2513,7 +2494,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811714400-noah-kahan-fenway-park">
+<article class="show headliner" id="show-1811714400-noah-kahan-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-05-30</span>
@@ -2528,7 +2509,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811887200-noah-kahan-fenway-park">
+<article class="show headliner" id="show-1811887200-noah-kahan-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-06-01</span>
@@ -2543,7 +2524,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1811973600-noah-kahan-fenway-park">
+<article class="show headliner" id="show-1811973600-noah-kahan-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-06-02</span>
@@ -2558,7 +2539,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1813291200-death-cab-for-cutie-franklin-county-fairgrounds">
+<article class="show headliner" id="show-1813291200-death-cab-for-cutie-franklin-county-fairgrounds" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-06-18</span>
@@ -2573,7 +2554,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1813359600-big-thief-green-river-music-festival">
+<article class="show headliner" id="show-1813359600-big-thief-green-river-music-festival" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-06-18</span>
@@ -2588,7 +2569,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1813615200-noah-kahan-fenway-park">
+<article class="show headliner" id="show-1813615200-noah-kahan-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Monday</span>
     <span class="date">2027-06-21</span>
@@ -2603,7 +2584,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1813701600-noah-kahan-fenway-park">
+<article class="show headliner" id="show-1813701600-noah-kahan-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-06-22</span>
@@ -2618,7 +2599,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1815001200-earth-tongue-middle-east-upstairs">
+<article class="show headliner" id="show-1815001200-earth-tongue-middle-east-upstairs" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-07-07</span>
@@ -2633,7 +2614,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1815001200-earth-tongue-the-middle-east">
+<article class="show headliner" id="show-1815001200-earth-tongue-the-middle-east" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-07-07</span>
@@ -2648,7 +2629,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1815344100-311-xfinity-center">
+<article class="show headliner" id="show-1815344100-311-xfinity-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-07-11</span>
@@ -2663,7 +2644,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1816722000-foo-fighters-fenway-park">
+<article class="show headliner" id="show-1816722000-foo-fighters-fenway-park" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-07-27</span>
@@ -2678,7 +2659,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1816817400-jason-isbell-and-the-400-unit-roadrunner">
+<article class="show headliner" id="show-1816817400-jason-isbell-and-the-400-unit-roadrunner" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Wednesday</span>
     <span class="date">2027-07-28</span>
@@ -2693,7 +2674,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1817679600-all-time-low-leader-bank-pavilion">
+<article class="show headliner" id="show-1817679600-all-time-low-leader-bank-pavilion" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-08-07</span>
@@ -2708,7 +2689,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1817766000-all-time-low-leader-bank-pavilion">
+<article class="show headliner" id="show-1817766000-all-time-low-leader-bank-pavilion" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-08-08</span>
@@ -2723,7 +2704,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1818820800-hiss-golden-messenger-pines-theater">
+<article class="show headliner" id="show-1818820800-hiss-golden-messenger-pines-theater" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Saturday</span>
     <span class="date">2027-08-21</span>
@@ -2738,7 +2719,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1818907200-hiss-golden-messenger-groton-hill-music-center">
+<article class="show headliner" id="show-1818907200-hiss-golden-messenger-groton-hill-music-center" data-found="2026-12-15T21:59:47Z">
   <div class="when">
     <span class="dow">Sunday</span>
     <span class="date">2027-08-22</span>
@@ -2753,7 +2734,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1820894400-u2-gillette-stadium">
+<article class="show headliner" id="show-1820894400-u2-gillette-stadium" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-09-14</span>
@@ -2768,7 +2749,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1820964600-stephen-wilson-jr-gillette-stadium">
+<article class="show headliner" id="show-1820964600-stephen-wilson-jr-gillette-stadium" data-found="2026-12-14T02:05:39Z">
   <div class="when">
     <span class="dow">Tuesday</span>
     <span class="date">2027-09-14</span>
@@ -2783,7 +2764,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1821223800-stephen-wilson-jr-gillette-stadium">
+<article class="show headliner" id="show-1821223800-stephen-wilson-jr-gillette-stadium" data-found="2026-12-14T02:05:39Z">
   <div class="when">
     <span class="dow">Friday</span>
     <span class="date">2027-09-17</span>
@@ -2798,7 +2779,7 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
   <div class="badge">on playlist</div>
 </article>
 
-<article class="show headliner" id="show-1823556600-kings-of-leon-xfinity-center">
+<article class="show headliner" id="show-1823556600-kings-of-leon-xfinity-center" data-found="2026-12-10T01:10:21.036859+00:00">
   <div class="when">
     <span class="dow">Thursday</span>
     <span class="date">2027-10-14</span>
@@ -2815,7 +2796,40 @@ matched: Kings of Leon">Kings of Leon @ Xfinity Center</a></div></td><td class="
 
   </section>
 
-  <p class="foot">Generated 2026-12-17 21:01 UTC · source upcoming shows state</p>
+  <p class="foot">Generated 2026-12-18 19:05 UTC · source upcoming shows state</p>
 </main>
+<script>
+const recent = document.getElementById('recent-only');
+const shows = [...document.querySelectorAll('article.show')];
+function filterShows() {
+  const now = Date.now();
+  const days = Number(recent.value);
+  let count = 0;
+  for (const show of shows) {
+    const age = now - Date.parse(show.dataset.found);
+    show.hidden = days > 0 && !(age >= 0 && age < days * 86400000);
+    if (!show.hidden) count++;
+  }
+  const period = recent.selectedOptions[0].textContent.toLowerCase();
+  document.getElementById('recent-status').textContent = !days ? 'Showing all ' + count + ' listings.'
+    : (count || 'No') + (count === 1 ? ' show' : ' shows') + ' first listed in the ' + period + '.';
+}
+function followLink() {
+  recent.value = ({'#recent':'7','#recent-1':'1','#recent-3':'3'})[location.hash] || '0';
+  filterShows();
+  const target = document.getElementById(location.hash.slice(1));
+  if (recent.value !== '0') document.getElementById('recent').scrollIntoView();
+  if (target && target.matches('article.show')) target.scrollIntoView();
+}
+recent.addEventListener('change', () => {
+  const hash = ({0:'#all-shows',1:'#recent-1',3:'#recent-3',7:'#recent'})[recent.value];
+  history.replaceState(null, '', hash);
+  filterShows();
+});
+window.addEventListener('hashchange', followLink);
+window.addEventListener('pageshow', followLink);
+document.addEventListener('visibilitychange', filterShows);
+followLink();
+</script>
 </body>
 </html>
