@@ -111,6 +111,7 @@ flowchart TD
 |------|--------|----------------|
 | 1 | `run_update_data.bat` → `pygetallMore` | Auto-skip when `tools/data_update_freshness.py` says fresh; `SKIP_GET=1` / `FORCE_GET=1` |
 | 1b | `run_fund_scorecard_refresh.bat` | `SKIP_FUND_SCORECARD=1` |
+| 1b follow-up | `tools/fund_watchlist_daily.py --daily` after successful scorecard refresh | Same skip flag. Runs only when `drive/fund_watchlist/symbols.txt` exists. Failure warns and retains the prior dashboard. |
 | 2 | `run_warm_indicator_cache.bat` | Off unless `WARM_IND=1` |
 | 3a–c | AWK RL → Python RL → compare | Hard fail if parity fails |
 | 4 | BRT (wave) | |
